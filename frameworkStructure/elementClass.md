@@ -29,7 +29,7 @@ properties of the element class.
 For instance, for the class `NeuralField`, the `parameters` struct has
 the following form:
 
-```matlab
+```text
 >> NeuralField.parameters
 ans = 
 	size: 0
@@ -44,7 +44,7 @@ parameter names inform us whether the parameter may be changed online
 (see [expansion/elements](../expansions/elements) for details). If we create an object of
 this class, we get a list of its properties:
 
-```matlab
+```text
 >> nf = NeuralField
 ans = 
   NeuralField handle
@@ -82,7 +82,7 @@ plotted in a GUI’s visualizations. Analogously to the parameters, there
 is a single constant property `components` in each class. We can view it
 without actually creating an object of the class:
 
-```matlab
+```text
 >> NeuralField.components
 ans = 
   'input'  'activation'  'output'  'h'
@@ -103,7 +103,7 @@ property that is used as the default when projecting from that element
 to other elements. For most elements, including the `NeuralField` class,
 the name of this component is simply `output`:
 
-```matlab
+```text
 >> NeuralField.defaultOutputComponent
 ans =
   output
@@ -154,7 +154,7 @@ superclass of `Element`. Since all element classes are handle classes, a
 simple assignment does not copy the element, but only creates a new
 handle to an existing element. Consider the following example:
 
-```matlab
+```text
 h1 = NeuralField('field u', 100, 10, -5);
 h2 = h1;
 h1.tau = 20;
@@ -168,7 +168,7 @@ When a parameter is changed via handle `h1`, the change will also appear
 when the element is accessed via handle `h2`. In contrast, the following
 code creates an actual copy of the element:
 
-```matlab
+```text
 h1 = NeuralField('field u', 100, 10, -5);
 h2 = h1.copy();
 h1.tau = 20;

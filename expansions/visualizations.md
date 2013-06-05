@@ -9,32 +9,34 @@ affect the simulation in any way. Visualization classes are derived from
 the abstract superclass `Visualization` and have the following general
 form:
 
-    % ExamplePlot (COSIVINA toolbox)
-    %   Please provide a description of the visualization.
+```matlab
+% ExamplePlot (COSIVINA toolbox)
+%   Please provide a description of the visualization.
 
-    classdef ExamplePlot < Visualization
-      properties
-        % visualization properties
-      end
-      
-      methods
-        function obj = ExamplePlot(..., position)
-          % constructor
-        end
-        
-        function obj = connect(obj, simulatorHandle)
-          % connect to simulator object
-        end
-        
-        function obj = init(obj, figureHandle)
-          % initialization      
-        end
-        
-        function obj = update(obj)
-          % update
-        end
-      end
-    end
+classdef ExamplePlot < Visualization
+  properties
+	% visualization properties
+  end
+  
+  methods
+	function obj = ExamplePlot(..., position)
+	  % constructor
+	end
+	
+	function obj = connect(obj, simulatorHandle)
+	  % connect to simulator object
+	end
+	
+	function obj = init(obj, figureHandle)
+	  % initialization      
+	end
+	
+	function obj = update(obj)
+	  % update
+	end
+  end
+end
+```
 
 Visualizations work largely analogous to control classes, but they do
 not provide a `check` function, and their `update` function is called in

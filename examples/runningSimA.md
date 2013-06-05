@@ -11,14 +11,18 @@ initialized. If we have set up a new architecture, it may be helpful to
 use the `tryInit` method, which will give us detailed information if
 anything goes wrong during initialization:
 
-    sim.tryInit();
+```matlab
+sim.tryInit();
+```
 
 This should run through without any problems in our example, and the
 simulator object is now initialized. We can continue to check our
 architecture by performing a single simulation step with the `tryStep()`
 function:
 
-    sim.tryStep();
+```matlab
+sim.tryStep();
+```
 
 If there are any problems in the architecture – such as size mismatches
 between connected elements – this function will throw an error and
@@ -33,7 +37,9 @@ everything is correct), we can omit the previous steps and proceed
 directly to the actual simulation. Still, we have to initialize it
 first:
 
-    sim.init();
+```matlab
+sim.init();
+```
 
 All elements are now initialized, and all the components have been
 created as matrices of the correct size. Some of these are still filled
@@ -41,14 +47,18 @@ with zeros (e.g. in the connective elements), some already have
 meaningful content (true for the dynamic elements and stimuli). For
 instance, we can plot one of the Gaussian stimuli in the architecture:
 
-    plot(sim.getComponent('stim A', 'output'));
+```matlab
+plot(sim.getComponent('stim A', 'output'));
+```
 
 We used the `getComponent` method here to directly access the component
 `output` of the element labeled `stim A`, and should obtain the plot of
 a Gaussian curve. In the same way, we can show the activation of the
 neural field:
 
-    plot(sim.getComponent('field u', 'activation'));
+```matlab
+plot(sim.getComponent('field u', 'activation'));
+```
 
 Currently, the newly initialized field is at its resting level
 everywhere. It will change under the influence of the stimuli when we
@@ -57,18 +67,22 @@ run the simulation.
 We can go through simulation steps manually using the `step` function,
 for instance in this form:
 
-    for i = 1 : 10
-      sim.step();
-    end
+```matlab
+for i = 1 : 10
+  sim.step();
+end
+```
 
 If we plot the neural field activation again in the same way as before,
 we will see how its activation has increased locally around the centers
 of the two stimuli. The steps also counted up the internal timer of the
 simulator object:
 
-    >> sim.t
-    ans =
-        10
+```text
+>> sim.t
+ans =
+	10
+```
 
 If we perform another 10 steps and repeat the plot of the field
 activation, we can see that supra-threshold activation peaks have formed
@@ -83,7 +97,9 @@ we can now turn off one of the stimuli by setting its `amplitude`
 parameter to zero. The easiest (and recommended) way of doing this is to
 use the `setElementParameters` function of the `Simulator` class:
 
-    sim.setElementParameters('stim B', 'amplitude', 0);
+```matlab
+sim.setElementParameters('stim B', 'amplitude', 0);
+```
 
 We can plot the output of the stimulus again to confirm that it is now
 flat, and can then continue to run the simulation with further calls of
@@ -93,9 +109,11 @@ It is also possible to access elements and their parameters more
 directly. For instance, we can achieve the same parameter change with
 the following code:
 
-    hStimB = sim.getElement('stim B');
-    hStimB.amplitude = 0;
-    hStimB.init();
+```matlab
+hStimB = sim.getElement('stim B');
+hStimB.amplitude = 0;
+hStimB.init();
+```
 
 Here, we first obtain a handle of the element we want to change, then
 access the parameter (a property of the element object). After changing
@@ -119,9 +137,11 @@ We can simplify the code for performing the simulation by utilizing the
 (from the initialization on) can then be replaced with the following
 piece of code:
 
-    sim.run(10, true);
-    sim.setElementParameters('stim B', 'amplitude', 0);
-    sim.run(20, false);
+```matlab
+sim.run(10, true);
+sim.setElementParameters('stim B', 'amplitude', 0);
+sim.run(20, false);
+```
 
 The first call of `run` initializes the simulator (explicitly requested
 by setting the second argument to `true`) and runs it until it reaches
@@ -147,7 +167,9 @@ Finally, if you have a simulation that is connected to external programs
 or hardware, you may need to close this connection when the simulation
 is finished. You can do this by calling
 
-    sim.close();
+```matlab
+sim.close();
+```
 
 or by using the optional third argument of the `run` function. Both will
 call the `close` function of all elements in the simulator. In our

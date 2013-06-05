@@ -116,10 +116,12 @@ Methods
 A new `StandardGUI` object is created by calling the class constructor
 in the form
 
-    StandardGUI(simulatorHandle, figurePosition, pauseDuration, ...
-          visGridPosition, visGridSize, visGridPadding, ...
-          controlGridPosition, controlGridSize, ...
-          elementGroups, elementsInGroups)
+```matlab
+StandardGUI(simulatorHandle, figurePosition, pauseDuration, ...
+	  visGridPosition, visGridSize, visGridPadding, ...
+	  controlGridPosition, controlGridSize, ...
+	  elementGroups, elementsInGroups)
+```
 
 All arguments except `figurePosition` are optional.
 
@@ -164,7 +166,9 @@ All arguments except `figurePosition` are optional.
 
 The method call
 
-    gui.addVisualization(visualization, positionInGrid, sizeInGrid, gridSelection)
+```matlab
+gui.addVisualization(visualization, positionInGrid, sizeInGrid, gridSelection)
+```
 
 adds the visualization specified in the first argument to the GUI. If
 the second argument is specified (as a two-element vector `[row, col]`),
@@ -183,7 +187,9 @@ the visualizations grid.
 
 The method call
 
-    gui.addControl(control, positionInGrid, sizeInGrid, gridSelection)
+```matlab
+gui.addControl(control, positionInGrid, sizeInGrid, gridSelection)
+```
 
 adds the control specified in the first argument to the GUI. Position
 information can be specified analogously to the `addVisualization`
@@ -194,7 +200,9 @@ element in the visualizations grid.
 
 The method call
 
-    gui.connect(simulatorHandle)
+```matlab
+gui.connect(simulatorHandle)
+```
 
 sets the simulator object that is connected with the GUI (that is, which
 is run in the GUI). The method can be used if no simulator was specified
@@ -207,7 +215,9 @@ components that are specified in the GUI’s controls and visualizations.
 
 The method call
 
-    gui.run(tMax, initializeSimulation, closeSimulation, simulatorHandle)
+```matlab
+gui.run(tMax, initializeSimulation, closeSimulation, simulatorHandle)
+```
 
 runs the simulation in the GUI until it reaches simulation time `tMax`.
 If not specified, `tMax` is set to infinity by default, meaning that the

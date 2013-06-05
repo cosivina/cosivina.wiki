@@ -9,47 +9,49 @@ General Structure
 Each element class in the COSIVINA architecture is derived from the
 abstract base class `Element` and has the following general form:
 
-    % ExampleElement (COSIVINA toolbox)
-    %   Please provide a description of the element.
+```matlab
+% ExampleElement (COSIVINA toolbox)
+%   Please provide a description of the element.
 
-    classdef ExampleElement < Element
-      properties (Constant)
-        parameters = struct('size', ParameterStatus.Fixed, ...);
-        components = {'output', ...};
-        defaultOutputComponent = 'output';
-      end
-      
-      properties
-        % parameters
-        size
-        ...
-        
-        % accessible structures
-        output
-        ...
-        
-        % internal variables
-        ...
-      end
-      
-      methods
-        function obj = ExampleElement(label, size, ...)
-          % constructor
-        end
-        
-        function obj = init(obj)
-          % perform intialization
-        end
-        
-        function obj = step(obj, time, deltaT)
-          % perform step
-        end
-        
-        function obj = close(obj)
-          % close any external connections (optional)
-        end
-      end
-    end
+classdef ExampleElement < Element
+  properties (Constant)
+	parameters = struct('size', ParameterStatus.Fixed, ...);
+	components = {'output', ...};
+	defaultOutputComponent = 'output';
+  end
+  
+  properties
+	% parameters
+	size
+	...
+	
+	% accessible structures
+	output
+	...
+	
+	% internal variables
+	...
+  end
+  
+  methods
+	function obj = ExampleElement(label, size, ...)
+	  % constructor
+	end
+	
+	function obj = init(obj)
+	  % perform intialization
+	end
+	
+	function obj = step(obj, time, deltaT)
+	  % perform step
+	end
+	
+	function obj = close(obj)
+	  % close any external connections (optional)
+	end
+  end
+end
+```
 
 Each element class must have constant properties `parameters`,
 `componenent`, and `defaultOutputComponent`, which provide meta

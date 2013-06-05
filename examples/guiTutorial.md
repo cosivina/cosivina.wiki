@@ -15,7 +15,9 @@ the Matlab command window (e.g. `launcherOneLayerField.m`). Each
 launcher file sets up an architecture and an accompanying GUI, and then
 starts that GUI. This is done with the command
 
-    gui.run();
+```matlab
+gui.run();
+```
 
 at the end of each launcher file.
 
@@ -127,10 +129,12 @@ the simulator when the GUI is started (so any previous state is lost).
 The fourth argument (specifying a new simulator handle) can be used like
 this:
 
-    gui.run(); % run sim in the GUI, quit at some point
-    sim2 = sim.copy(); % create a copy of sim
-    gui.run(inf, false, false, sim2); % try something in the copy
-    gui.run(inf, false, false, sim); % continue where the copy was made
+```matlab
+gui.run(); % run sim in the GUI, quit at some point
+sim2 = sim.copy(); % create a copy of sim
+gui.run(inf, false, false, sim2); % try something in the copy
+gui.run(inf, false, false, sim); % continue where the copy was made
+```
 
 Here, the GUI is first run with the original `Simulator` object `sim`
 unto some point, and then is closed with the Quit button. A copy `sim2`

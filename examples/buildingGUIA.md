@@ -70,7 +70,9 @@ a customized visualization requires the specification of many
 parameters, so the constructor calls can become a bit cluttered. Use the
 Matlab help for the visualizations, e.g.
 
-    >> help MultiPlot
+```text
+>> help MultiPlot
+```
 
 to see instructions for defining each visualizations and examples of its
 use.
