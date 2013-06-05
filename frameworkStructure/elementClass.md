@@ -29,12 +29,14 @@ properties of the element class.
 For instance, for the class `NeuralField`, the `parameters` struct has
 the following form:
 
-    >> NeuralField.parameters
-    ans = 
-        size: 0
-         tau: 1
-           h: 1
-        beta: 1
+```matlab
+>> NeuralField.parameters
+ans = 
+	size: 0
+	 tau: 1
+	   h: 1
+	beta: 1
+```
 
 This tells us that the elements of this class have four parameters,
 namely `size`, `tau`, `h` and `beta`. The integers following the
@@ -42,24 +44,26 @@ parameter names inform us whether the parameter may be changed online
 (see [expansion/elements](../expansions/elements) for details). If we create an object of
 this class, we get a list of its properties:
 
-    >> nf = NeuralField
-    ans = 
-      NeuralField handle
-      Properties:
-                    parameters: [1x1 struct]
-                    components: {'input'  'activation'  'output'  'h'}
-        defaultOutputComponent: 'output'
-                          size: [1 1]
-                           tau: 10
-                             h: -5
-                          beta: 4
-                         input: []
-                    activation: []
-                        output: []
-                         label: ''
-                       nInputs: 0
-                 inputElements: {}
-               inputComponents: {}
+```matlab
+>> nf = NeuralField
+ans = 
+  NeuralField handle
+  Properties:
+				parameters: [1x1 struct]
+				components: {'input'  'activation'  'output'  'h'}
+	defaultOutputComponent: 'output'
+					  size: [1 1]
+					   tau: 10
+						 h: -5
+					  beta: 4
+					 input: []
+				activation: []
+					output: []
+					 label: ''
+				   nInputs: 0
+			 inputElements: {}
+		   inputComponents: {}
+```
 
 We see that the four parameters listed above now appear as properties of
 the object, among others. Their values are the actual parameter values
@@ -78,9 +82,11 @@ plotted in a GUI’s visualizations. Analogously to the parameters, there
 is a single constant property `components` in each class. We can view it
 without actually creating an object of the class:
 
-    >> NeuralField.components
-    ans = 
-      'input'  'activation'  'output'  'h'
+```matlab
+>> NeuralField.components
+ans = 
+  'input'  'activation'  'output'  'h'
+```
 
 This property lists all of the class’s components as a cell of strings.
 
@@ -97,9 +103,11 @@ property that is used as the default when projecting from that element
 to other elements. For most elements, including the `NeuralField` class,
 the name of this component is simply `output`:
 
-    >> NeuralField.defaultOutputComponent
-    ans =
-      output
+```matlab
+>> NeuralField.defaultOutputComponent
+ans =
+  output
+```
 
 ### label
 
@@ -146,24 +154,28 @@ superclass of `Element`. Since all element classes are handle classes, a
 simple assignment does not copy the element, but only creates a new
 handle to an existing element. Consider the following example:
 
-    h1 = NeuralField('field u', 100, 10, -5);
-    h2 = h1;
-    h1.tau = 20;
-    h2.tau
-    ans =
-        20
+```matlab
+h1 = NeuralField('field u', 100, 10, -5);
+h2 = h1;
+h1.tau = 20;
+h2.tau
+ans =
+	20
+```
 
 Here, the handles `h1` and `h2` refer to the same underlying element.
 When a parameter is changed via handle `h1`, the change will also appear
 when the element is accessed via handle `h2`. In contrast, the following
 code creates an actual copy of the element:
 
-    h1 = NeuralField('field u', 100, 10, -5);
-    h2 = h1.copy();
-    h1.tau = 20;
-    h2.tau
-    ans =
-        10
+```matlab
+h1 = NeuralField('field u', 100, 10, -5);
+h2 = h1.copy();
+h1.tau = 20;
+h2.tau
+ans =
+	10
+```
 
 The two handles now point to different elements, so a parameter change
 via one handle will not change the element accessed by the other handle.

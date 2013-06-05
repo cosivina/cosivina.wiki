@@ -24,8 +24,12 @@ with the following arguments:
 
 #### Example
 
-    h = TimeDisplay('Time: ', ' s', '%0.1f');
+```matlab
+h = TimeDisplay('Time: ', ' s', '%0.1f');
+```
 
 To place this visualization in the controls grid of a GUI:
 
-    gui.addVisualization(TimeDisplay(), [1, 1], [1, 1], 'control');
+```matlab
+gui.addVisualization(TimeDisplay(), [1, 1], [1, 1], 'control');
+```

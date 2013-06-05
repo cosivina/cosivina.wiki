@@ -35,5 +35,7 @@ other arguments):
 
 #### Examples
 
-    h = addControl(GlobalControlButton('Pause', gui, 'pauseSimulation', ...
-      true, false, false, 'pause simulation');
+```matlab
+h = addControl(GlobalControlButton('Pause', gui, 'pauseSimulation', ...
+  true, false, false, 'pause simulation');
+```

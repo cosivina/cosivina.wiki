@@ -19,9 +19,11 @@ arguments specifying global parameters of the GUI. We assume that a
 `Simulator` object with elements as described in Example A exists in the
 workspace.
 
-    gui = StandardGUI(sim, [50, 50, 700, 500], 0.05, ...
-      [0.0, 1/3, 1.0, 2/3], [1, 1], 0.1, ...
-      [0.0, 0.0, 1.0, 1/3], [5, 3]);
+```matlab
+gui = StandardGUI(sim, [50, 50, 700, 500], 0.05, ...
+  [0.0, 1/3, 1.0, 2/3], [1, 1], 0.1, ...
+  [0.0, 0.0, 1.0, 1/3], [5, 3]);
+```
 
 The first argument `sim` is a handle to the `Simulator` object that is
 connected to this GUI. The second argument specifies the figure size and
@@ -35,7 +37,7 @@ since the computation time slows down the simulation sufficiently for
 viewing it (or even more than that).
 
 The arguments in the next line specify the set-up of the visualization
-grid of the GUI (see also Figure [fig:grids]): We want it to occupy the
+grid of the GUI (see also Figure 1 in Section [GUI](../frameworkStructure/standardGUIClass)): We want it to occupy the
 upper two-thirds of the window, and contain only a single grid cell (for
 a single visualization). The last argument in this line specifies a
 padding around the visualization. The arguments in the last line
@@ -50,7 +52,9 @@ GUI parameters may be changed after the constructor call. For instance,
 if we find the pause duration to be inadequate, we can change the
 behavior of an existing GUI in the following form:
 
-    gui.pauseDuration = 0.025;
+```matlab
+gui.pauseDuration = 0.025;
+```
 
 Note that changes to the visualization or control grid settings do not
 affect graphical elements that have already been added.
@@ -73,14 +77,16 @@ use.
 
 We add the visualization with the following command:
 
-    gui.addVisualization(MultiPlot(...
-      {'field u', 'field u', 'stim A', 'stim B'}, ...
-      {'activation', 'output', 'output', 'output'}, ...
-      [1, 10, 1, 1], 'horizontal', ...
-      {'YLim', [-10, 10], 'Box', 'on'}, ...
-      {{'b', 'LineWidth', 2}, {'r'}, {'g'}, {'g'}}, ...
-      'field u', 'field position', 'activation/ouput/input'), ...
-      [1, 1]);
+```matlab
+gui.addVisualization(MultiPlot(...
+  {'field u', 'field u', 'stim A', 'stim B'}, ...
+  {'activation', 'output', 'output', 'output'}, ...
+  [1, 10, 1, 1], 'horizontal', ...
+  {'YLim', [-10, 10], 'Box', 'on'}, ...
+  {{'b', 'LineWidth', 2}, {'r'}, {'g'}, {'g'}}, ...
+  'field u', 'field position', 'activation/ouput/input'), ...
+  [1, 1]);
+```
 
 The outer method call `gui.addVisualization(...)` is the generic
 function for adding a visualization element to the GUI, with a
@@ -119,12 +125,14 @@ visualization in the grid. For instance, the GUI in the file
 `launcherCoupling.m` uses a 4 × 4 visualizations grid, in which two
 plots of one-dimensional fields are placed (one horizontal, one
 vertical), as well as an image for a two-dimensional field. The
-arrangement of these visualizations, shown in Figure [fig:visGrid], is
+arrangement of these visualizations, shown in Figure 1, is
 created as follow:
 
-    gui.addVisualization(MultiPlot(...), [4, 2], [1, 3]);
-    gui.addVisualization(MultiPlot(...), [1, 1], [3, 1]);
-    gui.addVisualization(ScaledImage(...), [1, 2], [3, 3]);
+```matlab
+gui.addVisualization(MultiPlot(...), [4, 2], [1, 3]);
+gui.addVisualization(MultiPlot(...), [1, 1], [3, 1]);
+gui.addVisualization(ScaledImage(...), [1, 2], [3, 3]);
+```
 
 If one does not want to use the visualizations grid, it is always
 possible to add an explicit position argument directly to the
@@ -132,23 +140,26 @@ constructor call of the visualization element instead. The position
 arguments in the call of the `addVisualization` method should then be
 omitted.
 
-[ht] [fig:visGrid] ![Arrangement plots (for coupled one-dimensional and
+![Plots in visualizations grid](figures/visGridExample4x4.png "Plots in visualizations grid")
+Figure 1: Arrangement plots (for coupled one-dimensional and
 two-dimensional fields) in a 4 × 4 visualizations
-grid.](figures/visGridExample4x4.pdf "fig:")
+grid.
 
 Since the `MultiPlot` constructor call can become so cluttered if a
 large number of plots is created, an alternative method is provided to
 add plots successively. The call above can be replaced by the following
 operations:
 
-    hMP = MultiPlot([], [], [], 'horizontal', ...
-      {'YLim', [-10, 10], 'Box', 'on'}, {}, ...
-      'field u', 'field position', 'activation/ouput/input');
-    hMP.addPlot('field u', 'activation', 1, {'b', 'LineWidth', 2});
-    hMP.addPlot('field u', 'activation', 1, {'r'});
-    hMP.addPlot('stim A', 'activation', 1, {'g'});
-    hMP.addPlot('stim B', 'activation', 1, {'g'});
-    gui.addVisualization(hMP, [1, 1]);
+```matlab
+hMP = MultiPlot([], [], [], 'horizontal', ...
+  {'YLim', [-10, 10], 'Box', 'on'}, {}, ...
+  'field u', 'field position', 'activation/ouput/input');
+hMP.addPlot('field u', 'activation', 1, {'b', 'LineWidth', 2});
+hMP.addPlot('field u', 'activation', 1, {'r'});
+hMP.addPlot('stim A', 'activation', 1, {'g'});
+hMP.addPlot('stim B', 'activation', 1, {'g'});
+gui.addVisualization(hMP, [1, 1]);
+```
 
 Here, the arguments in the constructor call specifying the individual
 plots and their sources remain empty, and the plots are then added
@@ -171,9 +182,11 @@ We can add a slider to control the resting level of the neural field in
 the example architectures using the `addControl` method of the
 `StandardGUI` class and the controls class `ParameterSlider`:
 
-    gui.addControl(ParameterSlider('h', 'field u', 'h', [-10, 0],...
-      '%0.1f', 1, 'resting level of field u'), ...
-      [1, 1]);
+```matlab
+gui.addControl(ParameterSlider('h', 'field u', 'h', [-10, 0],...
+  '%0.1f', 1, 'resting level of field u'), ...
+  [1, 1]);
+```
 
 The constructor of the `ParameterSlider` class takes as first argument a
 descriptive label that is displayed next to the slider. The label can be
@@ -192,13 +205,15 @@ We can add sliders for the lateral interaction strengths in the same
 way. These controls are all connected to different parameters of the
 element `u -> u`:
 
-    gui.addControl(ParameterSlider('c_exc', 'u -> u', 'amplitudeExc', ...
-      [0, 40], '%0.1f', 1, 'strength of lateral excitation'), [2, 1]);
-    gui.addControl(ParameterSlider('c_inh', 'u -> u', 'amplitudeInh', ...
-      [0, 40], '%0.1f', 1, 'strength of lateral inhibition'), [2, 2]);
-    gui.addControl(ParameterSlider('c_gi', 'u -> u', 'amplitudeGlobal', ...
-      [0, 1], '%0.1f', -1, 'strength of global inhibition'), [3, 1]);
-
+```matlab
+gui.addControl(ParameterSlider('c_exc', 'u -> u', 'amplitudeExc', ...
+  [0, 40], '%0.1f', 1, 'strength of lateral excitation'), [2, 1]);
+gui.addControl(ParameterSlider('c_inh', 'u -> u', 'amplitudeInh', ...
+  [0, 40], '%0.1f', 1, 'strength of lateral inhibition'), [2, 2]);
+gui.addControl(ParameterSlider('c_gi', 'u -> u', 'amplitudeGlobal', ...
+  [0, 1], '%0.1f', -1, 'strength of global inhibition'), [3, 1]);
+```
+  
 The sliders are placed in consecutive locations in the grid via the
 second argument of the `addControl` method. Note that in the last line,
 we created a global inhibition slider (labeled `c_gi`) with a scaling
@@ -210,15 +225,17 @@ We furthermore add controls for the stimulus settings, with each one
 slider controlling stimulus position and one controlling stimulus
 strength for each of the elements `stim A` and `stim B`:
 
-    gui.addControl(ParameterSlider('p_s1', 'stim A', 'position', ...
-      [0, 100], '%0.1f', 1, 'position of stimulus 1'), [4, 1]);
-    gui.addControl(ParameterSlider('c_s1', 'stim A', 'amplitude', ...
-      [0, 20], '%0.1f', 1, 'stength of stimulus 1'), [4, 2]);
-      
-    gui.addControl(ParameterSlider('p_s2', 'stim B', 'position', ...
-      [0, 100], '%0.1f', 1, 'position of stimulus 2'), [5, 1]);
-    gui.addControl(ParameterSlider('c_s2', 'stim B', 'amplitude', ...
-      [0, 20], '%0.1f', 1, 'stength of stimulus 2'), [5, 2]);
+```matlab
+gui.addControl(ParameterSlider('p_s1', 'stim A', 'position', ...
+  [0, 100], '%0.1f', 1, 'position of stimulus 1'), [4, 1]);
+gui.addControl(ParameterSlider('c_s1', 'stim A', 'amplitude', ...
+  [0, 20], '%0.1f', 1, 'stength of stimulus 1'), [4, 2]);
+  
+gui.addControl(ParameterSlider('p_s2', 'stim B', 'position', ...
+  [0, 100], '%0.1f', 1, 'position of stimulus 2'), [5, 1]);
+gui.addControl(ParameterSlider('c_s2', 'stim B', 'amplitude', ...
+  [0, 20], '%0.1f', 1, 'stength of stimulus 2'), [5, 2]);
+```
 
 For the position sliders, we adjusted the slider range to the size of
 field u, such that the stimuli can be centered at any position in the
@@ -228,9 +245,11 @@ A single slider may also control multiple parameters. For instance, we
 can set up a slider to adjust both stimulus strengths simultaneously
 with the following command:
 
-    gui.addControl(ParameterSlider('c_s', {'stim A', 'stim B'}, ...
-      {'amplitude', 'amplitude'}, [0, 20], '%0.1f', 1, ...
-      'stength of both stimuli'), [6, 1]);
+```matlab
+gui.addControl(ParameterSlider('c_s', {'stim A', 'stim B'}, ...
+  {'amplitude', 'amplitude'}, [0, 20], '%0.1f', 1, ...
+  'stength of both stimuli'), [6, 1]);
+```
 
 The controlled elements and parameters are here given as cell arrays of
 strings, with each pair of corresponding strings from the two cell
@@ -240,9 +259,11 @@ for the on state). In this case, we can use the `ParameterSwitchButton`.
 Here, we have to specify the desired values for the controlled
 parameters for the pressed on non-pressed state of the button:
 
-    gui.addControl(ParameterSwitchButton('stimuli on', ...
-      {'stim A', 'stim B'}, {'amplitude', 'amplitude'}, ...
-      [0, 0], [6, 6]), [6, 2]);
+```matlab
+gui.addControl(ParameterSwitchButton('stimuli on', ...
+  {'stim A', 'stim B'}, {'amplitude', 'amplitude'}, ...
+  [0, 0], [6, 6]), [6, 2]);
+```
 
 If the last two control elements are implemented in addition to the
 individual sliders for the stimulus strength, there is a possibility of
@@ -283,24 +304,26 @@ These functions can be performed by setting control flags in the
 `StandardGUI` object via a `GlobalControlButton`. The controls for these
 standard functions can be created in the GUI as follows:
 
-    gui.addControl(GlobalControlButton('Pause', gui, ...
-      'pauseSimulation', true, false, false, 'pause simulation'), ...
-      [1, 3]);
-    gui.addControl(GlobalControlButton('Reset', gui, ...
-      'resetSimulation', true, false, true, 'reset simulation'), ...
-      [2, 3]);
-    gui.addControl(GlobalControlButton('Parameters', gui, ...
-      'paramPanelRequest', true, false, false, 'open parameter panel'), ...
-     [3, 3]);
-    gui.addControl(GlobalControlButton('Save', gui, ...
-      'saveParameters', true, false, true, 'save parameter settings'), ...
-      [4, 3]);
-    gui.addControl(GlobalControlButton('Load', gui, ...
-      'loadParameters', true, false, true, 'load parameter settings'), ...
-      [5, 3]);
-    gui.addControl(GlobalControlButton('Quit', gui, ...
-      'quitSimulation', true, false, false, 'quit simulation'), ...
-      [6, 3]);
+```matlab
+gui.addControl(GlobalControlButton('Pause', gui, ...
+  'pauseSimulation', true, false, false, 'pause simulation'), ...
+  [1, 3]);
+gui.addControl(GlobalControlButton('Reset', gui, ...
+  'resetSimulation', true, false, true, 'reset simulation'), ...
+  [2, 3]);
+gui.addControl(GlobalControlButton('Parameters', gui, ...
+  'paramPanelRequest', true, false, false, 'open parameter panel'), ...
+ [3, 3]);
+gui.addControl(GlobalControlButton('Save', gui, ...
+  'saveParameters', true, false, true, 'save parameter settings'), ...
+  [4, 3]);
+gui.addControl(GlobalControlButton('Load', gui, ...
+  'loadParameters', true, false, true, 'load parameter settings'), ...
+  [5, 3]);
+gui.addControl(GlobalControlButton('Quit', gui, ...
+  'quitSimulation', true, false, false, 'quit simulation'), ...
+  [6, 3]);
+```
 
 The constructor calls for these buttons are generally independent of the
 type of the GUI and the simulation, and can just be copied and

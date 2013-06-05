@@ -40,7 +40,9 @@ The object does not contain any elements is not initialized.
 We can now successively add elements to the `Simulator` object. We will
 begin with a one-dimensional neural field as first element:
 
-    sim.addElement(NeuralField('field u', 100, 10, -5, 4));
+```matlab
+sim.addElement(NeuralField('field u', 100, 10, -5, 4));
+```
 
 The `addElement` method of the `Simulator` class is used to add the new
 element to the empty architecture. The call of the constructor
@@ -79,8 +81,10 @@ e.g. via the GUI.
 Note that we can also perform the above operations in two separate
 steps:
 
-    hFieldU = NeuralField('field u', 100, 10, -5, 4);
-    sim.addElement(hFieldU);
+```matlab
+hFieldU = NeuralField('field u', 100, 10, -5, 4);
+sim.addElement(hFieldU);
+```
 
 Here, we first called the constructor method and obtained an explicit
 handle `hFieldU`, and then added the element to the simulator via this
@@ -97,9 +101,11 @@ as `GaussKernel1D` or `MexicanHatKernel1D` (a difference of two Gaussian
 kernels). We will use the class `LateralInteractions1D` here, which
 creates a Mexican-hat kernel with an additional global component:
 
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', 'output', 'field u', 'output');
+```matlab
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', 'output', 'field u', 'output');
+```
 
 Again, we have created the element itself by calling its constructor. We
 give the new element the descriptive label `u -> u`. Since this element
@@ -127,20 +133,24 @@ Since `output` is the name of the default output component of both the
 `NeuralField` and the `LateralInteractions1D` classes (as well as many
 others), we can simplify the above call to one of these forms:
 
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', [], 'field u', []);
-    % or
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', [], 'field u');
+```matlab
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', [], 'field u', []);
+% or
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', [], 'field u');
+```
 
 We now add two Gaussian stimuli to the architecture:
 
-    sim.addElement(GaussStimulus1D('stim A', 100, 5, 6, 25), ...
-      [], [], 'field u');
-    sim.addElement(GaussStimulus1D('stim B', 100, 5, 8, 75), ...
-      [], [], 'field u');
+```matlab
+sim.addElement(GaussStimulus1D('stim A', 100, 5, 6, 25), ...
+  [], [], 'field u');
+sim.addElement(GaussStimulus1D('stim B', 100, 5, 8, 75), ...
+  [], [], 'field u');
+```
 
 Stimuli do not receive any inputs, therefore the second and third
 arguments remain empty. Both stimuli should project to the existing
