@@ -48,8 +48,8 @@ relative positions in the figure.
 
 ![Grids Example](../figures/gridsExampleLauncherField1l.png)
 Figure 1: Layout of the GUI in `launcherField1l.m` using
-visualizations and controls grids. The $2\times 1$ visualizations grid
-(blue) and the $6 \times 4$ controls grid (red) are overlaid over the
+visualizations and controls grids. The 2 x 1 visualizations grid
+(blue) and the 6 x 4 controls grid (red) are overlaid over the
 actual GUI.
 
 A position within the grid is described by a two-element vector `[v, h]`

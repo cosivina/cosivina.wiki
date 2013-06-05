@@ -197,6 +197,5 @@ the number of columns of a matrix (following Matlab conventions).
 One-dimensional data structures are generally stored as row vectors, and
 if a scalar is given as a size parameter, it is interpreted as the
 number of columns in a row vector (so a value `n` given as a size
-
 argument is interpreted as `[1, n]`).
 
