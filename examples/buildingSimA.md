@@ -52,19 +52,21 @@ required parameters and their order in the constructor call, you can use
 the command window help for all elements (as well as controls and
 visualizations), for instance:
 
-    >> help NeuralField
-      NeuralField (COSIVINA toolbox)
-        Creates a dynamic neural field (or set of discrete dynamic nodes) of
-        arbitrary dimensionality with sigmoid (logistic) output function. The
-        field activation is updated according to the Amari equation.
-      
-      Constructor call:
-      NeuralField(label, size, tau, h, beta)
-        label - element label
-        size - field size
-        tau - time constant (default = 10)
-        h - resting level (default = -5)
-        beta - steepness of sigmoid output function (default = 4)
+```
+>> help NeuralField
+  NeuralField (COSIVINA toolbox)
+	Creates a dynamic neural field (or set of discrete dynamic nodes) of
+	arbitrary dimensionality with sigmoid (logistic) output function. The
+	field activation is updated according to the Amari equation.
+  
+  Constructor call:
+  NeuralField(label, size, tau, h, beta)
+	label - element label
+	size - field size
+	tau - time constant (default = 10)
+	h - resting level (default = -5)
+	beta - steepness of sigmoid output function (default = 4)
+```
 
 In our example, we give this element the label `field u`, by which it
 can later be referenced to set up connections or create visualizations
