@@ -19,21 +19,25 @@ class constructor. The default settings will be adequate in most cases,
 so the object (called `sim` throughout the example) can be created by
 calling
 
-    sim = Simulator();
+```matlab
+sim = Simulator();
+```
 
 When we show the properties of the object (by typing its name in the
 Matlab command line), we will see something like this:
 
-    sim = 
-      Simulator handle
-      Properties:
-            nElements: 0
-             elements: {}
-        elementLabels: {}
-          initialized: 0
-               deltaT: 1
-                tZero: 0
-                    t: 0
+```text
+sim = 
+  Simulator handle
+  Properties:
+		nElements: 0
+		 elements: {}
+	elementLabels: {}
+	  initialized: 0
+		   deltaT: 1
+			tZero: 0
+				t: 0
+```
 
 The object does not contain any elements is not initialized.
 
@@ -52,7 +56,7 @@ required parameters and their order in the constructor call, you can use
 the command window help for all elements (as well as controls and
 visualizations), for instance:
 
-```
+```text
 >> help NeuralField
   NeuralField (COSIVINA toolbox)
 	Creates a dynamic neural field (or set of discrete dynamic nodes) of
@@ -170,17 +174,19 @@ These are all elements we will use in the first architecture. When we
 show the properties of the object `sim` again, we will see the
 following:
 
-    sim = 
-      Simulator handle
-      Properties:
-            nElements: 4
-             elements: {[1x1 NeuralField]  [1x1 LateralInteractions1D]  
-                        [1x1 GaussStimulus1D]  [1x1 GaussStimulus1D]}
-        elementLabels: {'field u'  'u -> u'  'stim A'  'stim B'}
-          initialized: 0
-               deltaT: 1
-                tZero: 0
-                    t: 0
+```text
+sim = 
+  Simulator handle
+  Properties:
+		nElements: 4
+		 elements: {[1x1 NeuralField]  [1x1 LateralInteractions1D]  
+					[1x1 GaussStimulus1D]  [1x1 GaussStimulus1D]}
+	elementLabels: {'field u'  'u -> u'  'stim A'  'stim B'}
+	  initialized: 0
+		   deltaT: 1
+			tZero: 0
+				t: 0
+```
 
 Four elements now exist, but the object is still not initialized. We can
 now either create a GUI for this simulator (see Section
