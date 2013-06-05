@@ -15,14 +15,15 @@ files as the whole pattern needs to be stored.)
 -   `size` - size of each stimulus pattern
 
 -   `stimulusPatterns` - matrix of custom stimulus patterns, either a
-    $[K \times N]$ matrix of $K$ one-dimensional stimuli with size $N$,
-    or a $[M \times N \times K]$ matrix of $K$ two-dimensional stimuli
-    with size $[M \times N]$
+    [*K* × *N*] matrix of *K* one-dimensional stimuli with size *N*, or
+    a [*M* × *N* × *K*] matrix of *K* two-dimensional stimuli with size
+    [*M* × *N*]
 
 -   `startTimes` - optional vector of start times for the specified
-    stimuli; the index of the active stimulus at simulation time $t$ is
-    determined as $\max(i | t >= startTime_i)$; values in startTimes
-    must be monotonically increasing; if not specified, startTimes will
-    be set to $1:K$
+    stimuli; the index of the active stimulus at simulation time *t* is
+    determined as
+    max(*i*∣*t* \>  = *s**t**a**r**t**T**i**m**e*<sub>*i*</sub>); values
+    in startTimes must be monotonically increasing; if not specified,
+    startTimes will be set to 1: *K*
 
 

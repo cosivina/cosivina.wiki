@@ -18,7 +18,7 @@ matrix.
 #### Components
 
 -   `output` - the scaled square matrix resulting from the expansion
-    (for an input vector of size $[1, 2n-1]$, the output has size
-    $[n, n]$)
+    (for an input vector of size [1, 2*n* − 1], the output has size
+    [*n*, *n*])
 
 

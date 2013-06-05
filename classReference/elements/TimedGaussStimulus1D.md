@@ -15,9 +15,11 @@ in simulation time.
 
 -   `position` - position of the stimulus center
 
--   `onTimes` - $N\times2$ matrix of the form
+-   `onTimes` - *N* × 2 matrix of the form
     `[tStart1, tEnd1; ...; tStartN, tEndN]`; the stimulus is active at
-    simulation time $t$ if $tStart_k <= t <= tEnd_k$ for any $k$
+    simulation time *t* if
+    *t**S**t**a**r**t*<sub>*k*</sub> \<  = *t* \<  = *t**E**n**d*<sub>*k*</sub>
+    for any *k*
 
 -   `circular` - flag indicating whether the stimulus is defined in a
     circular fashion (i.e., if the stimulus is centered near the left

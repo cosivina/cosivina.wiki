@@ -1,7 +1,7 @@
+[TOC]
+
 Creating New Element Classes
 ============================
-
-[sec:expansions:elements]
 
 General Structure
 -----------------

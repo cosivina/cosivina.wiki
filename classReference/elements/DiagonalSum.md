@@ -14,8 +14,8 @@ Computes sum of a square array along the second diagonal.
 #### Components
 
 -   `output` - the scaled diagonal sum of the input as a row vector (for
-    an input array of size $[n, n]$, the size of the output is
-    $[1, 2n-1]$)
+    an input array of size [*n*, *n*], the size of the output is
+    [1, 2*n* − 1])
 
 #### Inputs
 

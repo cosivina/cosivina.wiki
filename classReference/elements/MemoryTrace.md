@@ -6,17 +6,16 @@ A memory trace for a dynamic neural field of any size and
 dimensionality, or for a set of dynamic nodes. The memory trace is
 typically operated with a significantly higher time constant (i.e.
 slower dynamics) than a field. It typically receives the output of a
-neural field as input $I$. If the input at any point exceeds a specified
-threshold $\theta$, the memory trace is updated according to the rule
+neural field as input *I*. If the input at any point exceeds a specified
+threshold *θ*, the memory trace is updated according to the rule
 
-$$\dot{m}(x) = \left\{
-  \begin{array}{cl}
-    \frac{1}{\tau_{build}} (-m(x) + I(x)), & \mbox{if } I(x) > \theta \\
-    \frac{1}{\tau_{decay}} (-m(x)), & \mbox{else}
-  \end{array}\right.$$
+\$\\dot{m}(x) = \\left\\{
+  \\begin{array}{cl}
+    \\frac{1}{\\tau\_{build}} (-m(x) + I(x)), & \\mbox{if } I(x) \> \\theta \\\\
+    \\frac{1}{\\tau\_{decay}} (-m(x)), & \\mbox{else}
+  \\end{array}\\right.\$
 
-If the input is below $\theta$ everywhere, the memory trace does not
-change.
+If the input is below *θ* everywhere, the memory trace does not change.
 
 #### Parameters
 

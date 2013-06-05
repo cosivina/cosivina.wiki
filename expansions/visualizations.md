@@ -1,3 +1,5 @@
+[TOC]
+
 Creating New Visualization Classes
 ==================================
 

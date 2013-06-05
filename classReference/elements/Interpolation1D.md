@@ -17,7 +17,7 @@ positions, using the Matlab function `interp1`.
 
 -   `extrapValue` - value with which the input is padded for
     extrapolation (if interpolation points are outside of the range
-    $[1, n]$, $n$ being the length of the input)
+    [1, *n*], *n* being the length of the input)
 
 #### Components
 

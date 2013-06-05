@@ -3,14 +3,14 @@
 #### Description
 
 A dynamic neural field of any size and dimensionality, or a set of
-dynamic nodes. In each step, the field activation $u(x)$ is updated
-according to the Amari equation, using the sum of all inputs $I(x)$, and
-the field output $f(u(x))$ is computed from the activation via a sigmoid
-function:
+dynamic nodes. In each step, the field activation *u*(*x*) is updated
+according to the Amari equation, using the sum of all inputs *I*(*x*),
+and the field output *f*(*u*(*x*)) is computed from the activation via a
+sigmoid function:
 
-$$\begin{aligned}
-\tau \dot{u}(x) &= -u(x) + h + I(x)\\
-f(u(x)) &= \frac{1}{1 + \exp(\beta u(x))}\end{aligned}$$
+\$\\begin{aligned}
+\\tau \\dot{u}(x) &= -u(x) + h + I(x)\\\\
+f(u(x)) &= \\frac{1}{1 + \\exp(\\beta u(x))}\\end{aligned}\$
 
 Lateral interactions in the field have to be implemented by separate
 connective elements that receive input from the field and project back

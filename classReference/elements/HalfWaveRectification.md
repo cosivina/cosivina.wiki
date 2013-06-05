@@ -3,13 +3,13 @@
 #### Description
 
 Element that applies a positive half-wave rectification to the input
-$x$:
+*x*:
 
-$$O(x) = \left\{
-  \begin{array}{cl}
-    x & \mbox{if } x > 0 \\
-    0 & \mbox{else}
-  \end{array}\right.$$
+\$O(x) = \\left\\{
+  \\begin{array}{cl}
+    x & \\mbox{if } x \> 0 \\\\
+    0 & \\mbox{else}
+  \\end{array}\\right.\$
 
 This can be used as an alternative, non-saturating output function for
 neural fields or nodes.

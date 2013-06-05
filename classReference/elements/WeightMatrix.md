@@ -2,15 +2,15 @@
 
 #### Description
 
-Connective element that computes its output $O$ by multiplying its input
-$I$ (a row vector) with a weight matrix:
+Connective element that computes its output *O* by multiplying its input
+*I* (a row vector) with a weight matrix:
 
-$$O = I \cdot W$$
+*O* = *I* ⋅ *W*
 
 The weight matrix should be specified in the constructor call and
 determines the size of the expected input and the produced output. For
-and input of size $[1, N]$ and an desired output of size $[1, M]$, the
-weight matrix must have the size $[N, M]$.
+and input of size [1, *N*] and an desired output of size [1, *M*], the
+weight matrix must have the size [*N*, *M*].
 
 #### Parameters
 

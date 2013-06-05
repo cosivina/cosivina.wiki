@@ -11,20 +11,20 @@ If you want only the basic behavior of a discrete dynamic node, use the
 The class creates a single dynamic node with a sigmoid (logistic) output
 function, tunable self-excitation and Gaussian noise:
 
-$$\tau \dot{u} = -u + h + c_{exc} f(u) + I + q \xi$$
+\$\\tau \\dot{u} = -u + h + c\_{exc} f(u) + I + q \\xi\$
 
-Here, $\tau$ is a time constant, $u$ is the node activation, $h$ its
-resting level, $c_{exc}$ the strength of self-excitation (may be
-negative to create self-inhibition), $f$ is the sigmoid output function,
-$I$ is the sum of external inputs, $q$ is the noise level and $\xi$
-random variable following a normal distribution.
+Here, *τ* is a time constant, *u* is the node activation, *h* its
+resting level, *c*<sub>*e**x**c*</sub> the strength of self-excitation
+(may be negative to create self-inhibition), *f* is the sigmoid output
+function, *I* is the sum of external inputs, *q* is the noise level and
+*ξ* random variable following a normal distribution.
 
-In addition, the class computes the rate of change $\dot{u}$ – given the
-current external input – for a range of possible activation values $u$
-of the node, and determines approximate attractor and repellor states
-within this range (zero crossings of the rate of change). The components
-provided by this class can be used in particular for plotting the node
-dynamics using the `XYPlot` visualization (see
+In addition, the class computes the rate of change \$\\dot{u}\$ – given
+the current external input – for a range of possible activation values
+*u* of the node, and determines approximate attractor and repellor
+states within this range (zero crossings of the rate of change). The
+components provided by this class can be used in particular for plotting
+the node dynamics using the `XYPlot` visualization (see
 `launcherTwoNeuronSimulator` for an example of this).
 
 #### Parameters

@@ -1,3 +1,5 @@
+[TOC]
+
 Element Class
 =============
 
@@ -37,7 +39,7 @@ the following form:
 This tells us that the elements of this class have four parameters,
 namely `size`, `tau`, `h` and `beta`. The integers following the
 parameter names inform us whether the parameter may be changed online
-(see [sec:expansions:elements] for details). If we create an object of
+(see [expansion/elements](../expansions/elements) for details). If we create an object of
 this class, we get a list of its properties:
 
     >> nf = NeuralField
@@ -138,7 +140,7 @@ not necessary. In these cases, calling this method has no effect.
 
 ### copy
 
-[sct:Element:Methods:copy] The `copy` method creates a shallow copy of
+The `copy` method creates a shallow copy of
 an element. The method is inherited from `matlab.mixin.Copyable`, the
 superclass of `Element`. Since all element classes are handle classes, a
 simple assignment does not copy the element, but only creates a new
@@ -195,5 +197,6 @@ the number of columns of a matrix (following Matlab conventions).
 One-dimensional data structures are generally stored as row vectors, and
 if a scalar is given as a size parameter, it is interpreted as the
 number of columns in a row vector (so a value `n` given as a size
+
 argument is interpreted as `[1, n]`).
 

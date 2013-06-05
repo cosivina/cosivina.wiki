@@ -20,7 +20,7 @@ orientation by specifying its rate of change.
 -   `position` - robot position relative to its starting position
     (determined from odometry)
 
--   `orientation` - robot orientation, given in the range $[-\pi, \pi)$
+-   `orientation` - robot orientation, given in the range [ − *π*, *π*)
 
 #### Inputs
 
