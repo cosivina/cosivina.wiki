@@ -48,5 +48,6 @@ via any other control (within the range of the slider).
 
 #### Example
 
-    h = ParameterSlider('h_u', 'field u', 'h', [-10, 0], '%0.1f', 1,
-      'resting level of field u');
+```matlab
+h = ParameterSlider('h_u', 'field u', 'h', [-10, 0], '%0.1f', 1,
+  'resting level of field u');
