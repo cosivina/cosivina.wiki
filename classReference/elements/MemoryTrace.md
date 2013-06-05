@@ -9,8 +9,8 @@ slower dynamics) than a field. It typically receives the output of a
 neural field as input *I*. If the input at any point exceeds a specified
 threshold *θ*, the memory trace is updated according to the rule
 
-> d*m*/d*t* (*x*) = 1 / *τ*_<sub>build</sub> (-*m*(*x*) + *I*(*x*))  if *I*(*x*) > *θ*
->                   1 / *τ*_<sub>decay</sub> (-*m*(*x*))  else
+> d*m*/d*t* (*x*) = 1 / *τ*_build (-*m*(*x*) + *I*(*x*))  if *I*(*x*) > *θ*  
+>                   1 / *τ*_decay (-*m*(*x*))  else
 
 If the input is below *θ* everywhere, the memory trace does not change.
 

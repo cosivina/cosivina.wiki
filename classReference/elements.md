@@ -63,7 +63,7 @@ Time-Dependent Stimuli
 ----------------------
 
 [TimedGaussStimulus1D](elements/TimedGaussStimulus1D)  
-[TimedGaussStimulus1D](elements/TimedGaussStimulus2D)  
+[TimedGaussStimulus2D](elements/TimedGaussStimulus2D)  
 [TimedCustomStimulus](elements/TimedCustomStimulus)  
 [CustomStimulusSequence](elements/CustomStimulusSequence)  
 

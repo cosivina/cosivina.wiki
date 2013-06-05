@@ -5,11 +5,7 @@
 Element that applies a positive half-wave rectification to the input
 *x*:
 
-\$O(x) = \\left\\{
-  \\begin{array}{cl}
-    x & \\mbox{if } x \> 0 \\\\
-    0 & \\mbox{else}
-  \\end{array}\\right.\$
+> *O*(*x*) = *x* if *x* > 0, otherwise *O*(*x*) = 0
 
 This can be used as an alternative, non-saturating output function for
 neural fields or nodes.

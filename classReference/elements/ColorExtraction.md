@@ -16,7 +16,7 @@ steps of the color extraction are as follows:
 -   the pixels are summed up vertically to determine for each horizontal
     position the number of salient pixels of each color
 
-The result is a matrix of size `[nColors, XN]`, where each row yields
+The result is a matrix of size `[nColors, NX]`, where each row yields
 the distribution of salient color pixels over the horizontal axis of the
 region of interest.
 
@@ -28,7 +28,7 @@ region of interest.
     horizontal and vertical extent of the roi as a two-element vector in
     pixels of the input image
 
--   `size` - size of the produced, with `size = [nColors, NX]`
+-   `size` - size of the produced matrix, with `size = [nColors, NX]`
 
 -   `hueToIndexMap` - matrix specifying which ranges of hue values are
     mapped onto which discrete colors; the matrix has the form

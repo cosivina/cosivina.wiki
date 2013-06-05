@@ -8,7 +8,7 @@ according to the Amari equation, using the sum of all inputs *I*(*x*),
 and the field output *f*(*u*(*x*)) is computed from the activation via a
 sigmoid function:
 
-> τ d*u*/d*t* (*x*) = -*u*(*x*) + *h* + *I*(*x*)
+> *τ* d*u*/d*t* (*x*) = -*u*(*x*) + *h* + *I*(*x*)  
 > *f*(*u*(*x*)) = 1 / ( 1 + exp( *β* *u*(*x*) ) )
 
 Lateral interactions in the field have to be implemented by separate

@@ -11,7 +11,7 @@ If you want only the basic behavior of a discrete dynamic node, use the
 The class creates a single dynamic node with a sigmoid (logistic) output
 function, tunable self-excitation and Gaussian noise:
 
-> *τ* d*u*/d*t* = -*u* + *h* + *c*<sub>exc</sub> *f*(*u*) + *I* + *q* *ξ*
+> *τ* d*u*/d*t* = -*u* + *h* + *c*_exc *f*(*u*) + *I* + *q* *ξ*
 
 Here, *τ* is a time constant, *u* is the node activation, *h* its
 resting level, *c*<sub>exc</sub> the strength of self-excitation
