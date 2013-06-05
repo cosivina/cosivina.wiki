@@ -7,10 +7,8 @@ Version 1.2, May 2013
 
 ## Contents
 [Introduction](introduction)  
-[Structure of the Framework](frameworkStructure.md)  
-[Class Reference](classReference.md)  
-[Expanding the Framework](expansions.md)  
-[Tutorials and Examples](examples.md)  
-
-
+[Structure of the Framework](frameworkStructure)  
+[Class Reference](classReference)  
+[Expanding the Framework](expansions)  
+[Tutorials and Examples](examples)  
 

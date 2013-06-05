@@ -38,16 +38,17 @@ specified. The grid position in the main window must be given in
 relative coordinates (as four-element vector, as used e.g. to place
 plots in Matlab). The grid size is given by a two-element vector,
 determining the number of cells vertically and horizontally. An example
-is shown in Figure [fig:grids]. The locations of controls and
+is shown in Figure 1. The locations of controls and
 visualizations can then be given as positions in the respective grid,
 and a size within the grid can be specified if they should span multiple
 grid cells. Alternatively, all positions can also specified manually as
 relative positions in the figure.
 
-[ht] [fig:grids] ![Layout of the GUI in `launcherField1l.m` using
+![Grids Example](../figures/gridsExampleLauncherField1l.png)
+Figure 1: Layout of the GUI in `launcherField1l.m` using
 visualizations and controls grids. The $2\times 1$ visualizations grid
 (blue) and the $6 \times 4$ controls grid (red) are overlaid over the
-actual GUI.](../figures/gridsExampleLauncherField1l.png "fig:")
+actual GUI.
 
 A position within the grid is described by a two-element vector `[v, h]`
 (vertical and horizontal position), with `[1, 1]` being the top left
