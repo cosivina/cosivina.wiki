@@ -7,8 +7,7 @@ one dimension (horizontally). The element can be used in particular to
 implement an interaction pattern of local excitation and surround
 inhibition (”mexican hat”). Typically this element is used for
 one-dimensional inputs, but it may also be used with two-dimensional
-inputs if convolution only along the horizontal dimension is desired
-(otherwise use two separate instances of GaussKernel2D).
+inputs if convolution only along the horizontal dimension is desired.
 
 #### Parameters
 
@@ -23,6 +22,11 @@ inputs if convolution only along the horizontal dimension is desired
 -   `amplitudeInh` - amplitude of the inhibitory kernel component (the
     inhibitory component is subtracted from the excitatory one, so a
     positive value of `amplitudeInh` corresponds to actual inhibition)
+
+-   `circular` - flag indicating whether the convolution is performed in
+    a circular fashion (i.e., values at the left end of the input can
+    affect the output at the right end and vice versa); default value is
+    true
 
 -   `normalized` - flag indicating whether each kernel component is
     normalized before scaling it with the amplitude; default value is

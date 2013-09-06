@@ -15,8 +15,10 @@ Interaction Kernels
 
 [GaussKernel1D](elements/GaussKernel1D)  
 [GaussKernel2D](elements/GaussKernel2D)  
-[MexicanHatKernel1D](elements/MexicanHatKernel1D)  
+[MexicanHatKernel1D](elements/MexicanHatKernel1D)
+[MexicanHatKernel2D](elements/MexicanHatKernel2D)    
 [LateralInteractions1D](elements/LateralInteractions1D)  
+[LateralInteractionsDiscrete](elements/LateralDiscrete)  
 [WeightMatrix](elements/WeightMatrix)  
 
 
