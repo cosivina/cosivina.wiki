@@ -35,8 +35,10 @@ interactions have to be constructed manually.
 We create an architecture and add a two-dimensional field with the
 following commands:
 
-    sim = Simulator();
-    sim.addElement(NeuralField('field u', [100, 150], 10, -5, 4));
+```matlab
+sim = Simulator();
+sim.addElement(NeuralField('field u', [100, 150], 10, -5, 4));
+```
 
 The class `NeuralField` is the same as the one used for one-dimensional
 fields, the dimensionality is determined by the `size` parameter, which
@@ -44,16 +46,20 @@ is set to `[100, 150]` here. We add two-dimensional Gaussian stimuli
 (that have the same size as the field and feed into it) so that we can
 create some localized activation in the field:
 
-    sim.addElement(GaussStimulus2D('stim u1', [100, 150], 5, 5, 8, 30, 50), ...
-      [], [], 'field u');
-    sim.addElement(GaussStimulus2D('stim u2', [100, 150], 5, 5, 8, 70, 100), ...
-      [], [], 'field u');
+```matlab
+sim.addElement(GaussStimulus2D('stim u1', [100, 150], 5, 5, 8, 30, 50), ...
+  [], [], 'field u');
+sim.addElement(GaussStimulus2D('stim u2', [100, 150], 5, 5, 8, 70, 100), ...
+  [], [], 'field u');
+```
 
 For the lateral interactions, we first add a Gaussian excitatory
 component:
 
-    sim.addElement(GaussKernel2D('u -> u (exc)', [100, 150], 5, 5, 20), ...
-      'field u', 'output', 'field u', 'output');
+```matlab
+sim.addElement(GaussKernel2D('u -> u (exc)', [100, 150], 5, 5, 20), ...
+  'field u', 'output', 'field u', 'output');
+```
 
 The parameters of the `GaussKernel2D` constructor specify that it is
 adjusted for a input of size `[100, 100]`, that the sigma parameter of
@@ -65,8 +71,10 @@ to it, using the component `output` for both projections. The Gaussian
 inhibitory component of the lateral interactions is added in the same
 way, but with a negative amplitude:
 
-    sim.addElement(GaussKernel2D('u -> u (inh)', [100, 150], 10, 10, -20), ...
-      'field u', 'output', 'field u', 'output');
+```matlab
+sim.addElement(GaussKernel2D('u -> u (inh)', [100, 150], 10, 10, -20), ...
+  'field u', 'output', 'field u', 'output');
+```
 
 This kernel has a sigma parameter of 10 for both dimensions and an
 amplitude of -20. Local projections between two-dimensional fields can
@@ -89,10 +97,12 @@ need using two `sumDimension` elements: The first one sums over the
 vertical dimension, the second one computes the sum of the resulting
 vector over the horizontal dimension:
 
-    sim.addElement(SumDimension('sum u (vert)', 1, [1, 150], 1.0), ...
-      'field u', 'output');
-    sim.addElement(SumDimension('u -> u (global)', 2, [1, 1], -0.05), ...
-      'sum u (vert)', 'output', 'field u', 'output');
+```matlab
+sim.addElement(SumDimension('sum u (vert)', 1, [1, 150], 1.0), ...
+  'field u', 'output');
+sim.addElement(SumDimension('u -> u (global)', 2, [1, 1], -0.05), ...
+  'sum u (vert)', 'output', 'field u', 'output');
+```
 
 We call the first new element `sum u (vert)`. The arguments of this
 constructor specify that the sum should be formed along dimension 1 of
@@ -120,16 +130,20 @@ architecture. We assume that this field is defined over the same space
 that forms the second (horizontal) dimension of `field u`. We call this
 field `field w`:
 
-    sim.addElement(NeuralField('field w', [1, 150], 10, -5, 4));
+```matlab
+sim.addElement(NeuralField('field w', [1, 150], 10, -5, 4));
+```
 
 We further include lateral interactions for this field and a Gaussian
 stimulus:
 
-    sim.addElement(...
-      LateralInteractions1D('w -> w', [1, 150], 5, 15, 12.5, 15, 0, true), ...
-      'field w', 'output', 'field w', 'output');
-    sim.addElement(GaussStimulus1D('stim w1', [1, 150], 5, 3, 50, true), ...
-      [], [], 'field w', 'output');
+```matlab
+sim.addElement(...
+  LateralInteractions1D('w -> w', [1, 150], 5, 15, 12.5, 15, 0, true), ...
+  'field w', 'output', 'field w', 'output');
+sim.addElement(GaussStimulus1D('stim w1', [1, 150], 5, 3, 50, true), ...
+  [], [], 'field w', 'output');
+```
 
 We now want to implement a projection from `field u` to `field w`. Since
 the vertical dimension of `field u` has no correspondence in `field w`,
@@ -139,8 +153,10 @@ element `sum u (vert)`. The actual projection is now mediated by another
 Gaussian interaction kernel (reflecting synaptic spread generally found
 in biological neural systems):
 
-    sim.addElement(GaussKernel1D('u -> w', [1, 150], 5, 0.5), ...
-      'sum u (vert)', 'output', 'field w', 'output');
+```matlab
+sim.addElement(GaussKernel1D('u -> w', [1, 150], 5, 0.5), ...
+  'sum u (vert)', 'output', 'field w', 'output');
+```
 
 The interaction kernel is one-dimensional, with the size parameter
 matched to `field w`. This is the case because the output of `field u`
@@ -155,10 +171,12 @@ The reverse projection is likewise mediated by a Gaussian interaction
 kernel. In this case, we begin with the convolution, and then expand the
 result:
 
-    sim.addElement(GaussKernel1D('w -> u', [1, 150], 5, 5), ...
-      'field w', 'output');
-    sim.addElement(ExpandDimension2D('expand w -> u', 1, [100, 150]), ...
-      'w -> u', 'output', 'field u', 'output');
+```matlab
+sim.addElement(GaussKernel1D('w -> u', [1, 150], 5, 5), ...
+  'field w', 'output');
+sim.addElement(ExpandDimension2D('expand w -> u', 1, [100, 150]), ...
+  'w -> u', 'output', 'field u', 'output');
+```
 
 We again use a one-dimensional convolution kernel with size `[1, 150]`,
 which receives input from `field w`. This convolution does initially not

@@ -6,7 +6,7 @@ Computes the sigmoid (logistic function) of an input of arbitrary size
 and dimensionality. The output *O* is computed from the input *I* at
 every position as
 
-\$O(x) = \\frac{1}{1 + \\exp(\\beta (I(x) - \\theta))}\$
+> *f*(*u*(*x*)) = 1 / ( 1 + exp( *β* *u*(*x*) ) )
 
 with threshold *θ* and steepness parameter *β*. (Note: A logistic output
 function with threshold 0 is also implemented in the `NeuralField`

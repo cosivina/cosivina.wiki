@@ -50,8 +50,11 @@ This method provides the key capacity of the `Simulator` class for
 constructing architectures, by a adding a new element to the `Simulator`
 object. The function is called in the form
 
-    sim.addElement(elementHandle, inputLabels, inputComponents, 
-      targetLabels, componentsForTargets)
+
+```matlab
+sim.addElement(elementHandle, inputLabels, inputComponents, 
+  targetLabels, componentsForTargets)
+```	  
 
 The element handle is typically created by calling the constructor of
 the element that is to be added and providing the necessary parameters
@@ -190,7 +193,7 @@ matching the number of specified parameters. The type of each entry in
 After setting the parameter values, the function will automatically
 re-initialize the affected elements and call the `step` function if this
 is necessary for the change to take effect (see
-Section [sec:expansions:elements] for details). This re-initialization
+Section [Creating New Element Classes](../expansions/elements) for details). This re-initialization
 may be required if a parameter value is not used in each step of an
 element, but only in some preparatory computation (like computing of an
 interaction kernel, which is done only once). The dynamic elements in

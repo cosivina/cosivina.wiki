@@ -18,31 +18,33 @@ simulation time course without the need to change parameter values while
 the simulation is running. The architecture is created with the
 following code:
 
-    % create object sim by constructor call
-    sim = Simulator();
+```matlab
+% create object sim by constructor call
+sim = Simulator();
 
-    % shared element parameters
-    fieldSize = 100;
+% shared element parameters
+fieldSize = 100;
 
-    % timing parameters
-    tMax = 200;
-    tStimOn = 25;
-    tBoost = 100;
+% timing parameters
+tMax = 200;
+tStimOn = 25;
+tBoost = 100;
 
-    % add elements
-    sim.addElement(NeuralField('field u', fieldSize, 10, -5, 4));
-    sim.addElement(...
-      LateralInteractions1D('u -> u', fieldSize, 4, 15, 10, 0, -0.6), ...
-      'field u', 'output', 'field u', 'output');
-    sim.addElement(...
-      TimedGaussStimulus1D('stim A', fieldSize, 5, 4, 25, [tStimOn, inf]), ...
-      [], [], 'field u');
-    sim.addElement(...
-      TimedGaussStimulus1D('stim B', fieldSize, 5, 4, 75, [tStimOn, inf]), ...
-      [], [], 'field u');
-    sim.addElement(TimedCustomStimulus('boost', 2, [tBoost, inf]), ...
-      [], [], 'field u');
-    sim.addElement(NormalNoise('noise', fieldSize, 0.5), [], [], 'field u');
+% add elements
+sim.addElement(NeuralField('field u', fieldSize, 10, -5, 4));
+sim.addElement(...
+  LateralInteractions1D('u -> u', fieldSize, 4, 15, 10, 0, -0.6), ...
+  'field u', 'output', 'field u', 'output');
+sim.addElement(...
+  TimedGaussStimulus1D('stim A', fieldSize, 5, 4, 25, [tStimOn, inf]), ...
+  [], [], 'field u');
+sim.addElement(...
+  TimedGaussStimulus1D('stim B', fieldSize, 5, 4, 75, [tStimOn, inf]), ...
+  [], [], 'field u');
+sim.addElement(TimedCustomStimulus('boost', 2, [tBoost, inf]), ...
+  [], [], 'field u');
+sim.addElement(NormalNoise('noise', fieldSize, 0.5), [], [], 'field u');
+```
 
 We have first specified some shared parameter and timing values that are
 used in multiple elements. (It is good practice to define these as
@@ -66,24 +68,28 @@ so that the simulation will produce stochastic results.
 For the most basic visualization, we set up a GUI with a plot of the
 field and the Gaussian inputs:
 
-    % create the gui object
-    gui = StandardGUI(sim, [50, 50, 700, 500], 0.05, ...
-      [0.0, 1/4, 1.0, 3/4], [1, 1], 0.1, ...
-      [0.0, 0.0, 1.0, 1/4], [3, 3]);
+```matlab
+% create the gui object
+gui = StandardGUI(sim, [50, 50, 700, 500], 0.05, ...
+  [0.0, 1/4, 1.0, 3/4], [1, 1], 0.1, ...
+  [0.0, 0.0, 1.0, 1/4], [3, 3]);
 
-    % add a plot of field u (with activation, output, and inputs)
-    gui.addVisualization(...
-      MultiPlot({'field u', 'field u', 'stim A', 'stim B'}, ...
-      {'activation', 'output', 'output', 'output'}, [1, 10, 1, 1], ...
-      'horizontal', {'YLim', [-12.5, 12.5], 'Box', 'on'}, ...
-      {{'b', 'LineWidth', 2}, {'r'}, {'g'}, {'g'}}, ...
-      'field u', 'field position', 'activation/ouput/input'), ...
-      [1, 1]);
+% add a plot of field u (with activation, output, and inputs)
+gui.addVisualization(...
+  MultiPlot({'field u', 'field u', 'stim A', 'stim B'}, ...
+  {'activation', 'output', 'output', 'output'}, [1, 10, 1, 1], ...
+  'horizontal', {'YLim', [-12.5, 12.5], 'Box', 'on'}, ...
+  {{'b', 'LineWidth', 2}, {'r'}, {'g'}, {'g'}}, ...
+  'field u', 'field position', 'activation/ouput/input'), ...
+  [1, 1]);
+```
 
 As a new visualization element, we also add a display of the simulation
 time to this GUI:
 
-    gui.addVisualization(TimeDisplay(), [1, 3], [1, 1], 'control');
+```matlab
+gui.addVisualization(TimeDisplay(), [1, 3], [1, 1], 'control');
+```
 
 This text-based visualization is placed in the control grid of the GUI
 here, by giving the string `’control’` as optional last argument.
@@ -92,14 +98,16 @@ We can now run the simulation manually, by calling the step function in
 a loop, and showing the state of the simulation in the GUI for each
 step. In the simplest form, the code looks like this:
 
-    sim.init();
-    gui.init();
+```matlab
+sim.init();
+gui.init();
 
-    while sim.t < tMax
-      sim.step();
-      gui.updateVisualizations();
-      pause(0.05);
-    end
+while sim.t < tMax
+  sim.step();
+  gui.updateVisualizations();
+  pause(0.05);
+end
+```
 
 First both the simulator and the GUI are initialized. A loop is set up
 with the simulation time used as termination condition (the time `sim.t`
@@ -112,10 +120,12 @@ to follow the simulation.
 Some interactivity can be re-introduced to the GUI, for instance to
 pause or abort the simulation. We add the controls to the GUI as before:
 
-    gui.addControl(GlobalControlButton('Pause', gui, 'pauseSimulation', ...
-      true, false, false, 'pause simulation'), [2, 3]);
-    gui.addControl(GlobalControlButton('Quit', gui, 'quitSimulation', ...
-      true, false, false, 'quit simulation'), [3, 3]);
+```matlab
+gui.addControl(GlobalControlButton('Pause', gui, 'pauseSimulation', ...
+  true, false, false, 'pause simulation'), [2, 3]);
+gui.addControl(GlobalControlButton('Quit', gui, 'quitSimulation', ...
+  true, false, false, 'quit simulation'), [3, 3]);
+```
 
 However, since the GUI isn’t actually in control of the simulation, the
 effects of the controls have to be implemented manually in the script.
@@ -123,22 +133,24 @@ The controls defined here set properties in the `StandardGUI` object,
 namely `pauseSimulation` and `quitSimulation`. These can be checked in
 the script, yielding the extended loop:
 
-    sim.init();
-    gui.init();
+```matlab
+sim.init();
+gui.init();
 
-    while sim.t < tMax
-      if ~gui.pauseSimulation
-        sim.step();
-      end
-      if gui.quitSimulation
-        gui.close();
-        break;
-      end
-      
-      gui.checkAndUpdateControls();
-      gui.updateVisualizations();
-      pause(0.05);
-    end
+while sim.t < tMax
+  if ~gui.pauseSimulation
+	sim.step();
+  end
+  if gui.quitSimulation
+	gui.close();
+	break;
+  end
+  
+  gui.checkAndUpdateControls();
+  gui.updateVisualizations();
+  pause(0.05);
+end
+```
 
 Here, a call of the GUI function `checkAndUpdateControls` is introduced
 in every loop iteration, so that button presses can be detected. The
@@ -155,16 +167,18 @@ the complete simulation is run (repeatedly for multiple trials), and
 only the result is shown (paused until a key is pressed). The controls
 are not functional and should be omitted in this example:
 
-    sim.init();
-    gui.init();
+```matlab
+sim.init();
+gui.init();
 
-    nTrials = 5;
-    for i = 1 : nTrials
-      sim.run(tMax, true);
-      gui.updateVisualizations();
-      pause;
-    end
-    gui.close();
+nTrials = 5;
+for i = 1 : nTrials
+  sim.run(tMax, true);
+  gui.updateVisualizations();
+  pause;
+end
+gui.close();
+```
 
 These examples can be freely expanded. For instance, you may add an
 analysis of the results (at the end of each trial or at certain time

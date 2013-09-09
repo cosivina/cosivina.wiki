@@ -1,3 +1,5 @@
+[TOC]
+
 General Hints for Efficient DNF Architectures
 =============================================
 

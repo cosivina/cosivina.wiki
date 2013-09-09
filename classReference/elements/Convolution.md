@@ -4,7 +4,7 @@
 
 Performs a convolution between two one- or two-dimensional inputs.
 Either input can be flipped horizontally and vertically (i.e. rotated by
-180\$\^{\\circ}\$) to effectively perform a correlation.
+180 degree) to effectively perform a correlation.
 
 #### Parameters
 

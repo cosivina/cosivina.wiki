@@ -16,36 +16,38 @@ control classes as guideline to create your own classes.
 All controls are derived from the abstract base class `Control` and have
 the following general form:
 
-    % ExampleControl (COSIVINA toolbox)
-    %   Please provide a description of the control.
+```matlab
+% ExampleControl (COSIVINA toolbox)
+%   Please provide a description of the control.
 
-    classdef ExampleControl < Control
-      properties
-        % class properties
-      end
-      
-      methods
-        function obj = ExampleControl(..., position)
-          % constructor
-        end
-        
-        function obj = connect(obj, simulatorHandle)
-          % connect to simulator object
-        end
-        
-        function obj = init(obj, figureHandle)
-          % initialize control object
-        end
-        
-        function changed = check(obj)
-          % check control object and update simulator object if required
-        end
-        
-        function obj = update(obj)
-          % update control object
-        end
-      end
-    end
+classdef ExampleControl < Control
+  properties
+	% class properties
+  end
+  
+  methods
+	function obj = ExampleControl(..., position)
+	  % constructor
+	end
+	
+	function obj = connect(obj, simulatorHandle)
+	  % connect to simulator object
+	end
+	
+	function obj = init(obj, figureHandle)
+	  % initialize control object
+	end
+	
+	function changed = check(obj)
+	  % check control object and update simulator object if required
+	end
+	
+	function obj = update(obj)
+	  % update control object
+	end
+  end
+end
+```
 
 Each control class must implement the `connect`, `init`, `check`, and
 `update` methods.

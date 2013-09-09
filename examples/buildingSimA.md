@@ -19,28 +19,34 @@ class constructor. The default settings will be adequate in most cases,
 so the object (called `sim` throughout the example) can be created by
 calling
 
-    sim = Simulator();
+```matlab
+sim = Simulator();
+```
 
 When we show the properties of the object (by typing its name in the
 Matlab command line), we will see something like this:
 
-    sim = 
-      Simulator handle
-      Properties:
-            nElements: 0
-             elements: {}
-        elementLabels: {}
-          initialized: 0
-               deltaT: 1
-                tZero: 0
-                    t: 0
+```text
+sim = 
+  Simulator handle
+  Properties:
+		nElements: 0
+		 elements: {}
+	elementLabels: {}
+	  initialized: 0
+		   deltaT: 1
+			tZero: 0
+				t: 0
+```
 
 The object does not contain any elements is not initialized.
 
 We can now successively add elements to the `Simulator` object. We will
 begin with a one-dimensional neural field as first element:
 
-    sim.addElement(NeuralField('field u', 100, 10, -5, 4));
+```matlab
+sim.addElement(NeuralField('field u', 100, 10, -5, 4));
+```
 
 The `addElement` method of the `Simulator` class is used to add the new
 element to the empty architecture. The call of the constructor
@@ -50,19 +56,21 @@ required parameters and their order in the constructor call, you can use
 the command window help for all elements (as well as controls and
 visualizations), for instance:
 
-    >> help NeuralField
-      NeuralField (COSIVINA toolbox)
-        Creates a dynamic neural field (or set of discrete dynamic nodes) of
-        arbitrary dimensionality with sigmoid (logistic) output function. The
-        field activation is updated according to the Amari equation.
-      
-      Constructor call:
-      NeuralField(label, size, tau, h, beta)
-        label - element label
-        size - field size
-        tau - time constant (default = 10)
-        h - resting level (default = -5)
-        beta - steepness of sigmoid output function (default = 4)
+```text
+>> help NeuralField
+  NeuralField (COSIVINA toolbox)
+	Creates a dynamic neural field (or set of discrete dynamic nodes) of
+	arbitrary dimensionality with sigmoid (logistic) output function. The
+	field activation is updated according to the Amari equation.
+  
+  Constructor call:
+  NeuralField(label, size, tau, h, beta)
+	label - element label
+	size - field size
+	tau - time constant (default = 10)
+	h - resting level (default = -5)
+	beta - steepness of sigmoid output function (default = 4)
+```
 
 In our example, we give this element the label `field u`, by which it
 can later be referenced to set up connections or create visualizations
@@ -79,8 +87,10 @@ e.g. via the GUI.
 Note that we can also perform the above operations in two separate
 steps:
 
-    hFieldU = NeuralField('field u', 100, 10, -5, 4);
-    sim.addElement(hFieldU);
+```matlab
+hFieldU = NeuralField('field u', 100, 10, -5, 4);
+sim.addElement(hFieldU);
+```
 
 Here, we first called the constructor method and obtained an explicit
 handle `hFieldU`, and then added the element to the simulator via this
@@ -97,9 +107,11 @@ as `GaussKernel1D` or `MexicanHatKernel1D` (a difference of two Gaussian
 kernels). We will use the class `LateralInteractions1D` here, which
 creates a Mexican-hat kernel with an additional global component:
 
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', 'output', 'field u', 'output');
+```matlab
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', 'output', 'field u', 'output');
+```
 
 Again, we have created the element itself by calling its constructor. We
 give the new element the descriptive label `u -> u`. Since this element
@@ -127,20 +139,24 @@ Since `output` is the name of the default output component of both the
 `NeuralField` and the `LateralInteractions1D` classes (as well as many
 others), we can simplify the above call to one of these forms:
 
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', [], 'field u', []);
-    % or
-    sim.addElement( ...
-      LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
-      'field u', [], 'field u');
+```matlab
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', [], 'field u', []);
+% or
+sim.addElement( ...
+  LateralInteractions1D('u -> u', 100, 4, 15, 10, 15, 0), ...
+  'field u', [], 'field u');
+```
 
 We now add two Gaussian stimuli to the architecture:
 
-    sim.addElement(GaussStimulus1D('stim A', 100, 5, 6, 25), ...
-      [], [], 'field u');
-    sim.addElement(GaussStimulus1D('stim B', 100, 5, 8, 75), ...
-      [], [], 'field u');
+```matlab
+sim.addElement(GaussStimulus1D('stim A', 100, 5, 6, 25), ...
+  [], [], 'field u');
+sim.addElement(GaussStimulus1D('stim B', 100, 5, 8, 75), ...
+  [], [], 'field u');
+```
 
 Stimuli do not receive any inputs, therefore the second and third
 arguments remain empty. Both stimuli should project to the existing
@@ -158,17 +174,19 @@ These are all elements we will use in the first architecture. When we
 show the properties of the object `sim` again, we will see the
 following:
 
-    sim = 
-      Simulator handle
-      Properties:
-            nElements: 4
-             elements: {[1x1 NeuralField]  [1x1 LateralInteractions1D]  
-                        [1x1 GaussStimulus1D]  [1x1 GaussStimulus1D]}
-        elementLabels: {'field u'  'u -> u'  'stim A'  'stim B'}
-          initialized: 0
-               deltaT: 1
-                tZero: 0
-                    t: 0
+```text
+sim = 
+  Simulator handle
+  Properties:
+		nElements: 4
+		 elements: {[1x1 NeuralField]  [1x1 LateralInteractions1D]  
+					[1x1 GaussStimulus1D]  [1x1 GaussStimulus1D]}
+	elementLabels: {'field u'  'u -> u'  'stim A'  'stim B'}
+	  initialized: 0
+		   deltaT: 1
+			tZero: 0
+				t: 0
+```
 
 Four elements now exist, but the object is still not initialized. We can
 now either create a GUI for this simulator (see Section

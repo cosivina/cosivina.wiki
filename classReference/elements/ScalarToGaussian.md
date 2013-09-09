@@ -16,8 +16,7 @@ updated if that parameter is changed.
 -   `size` - size of the output
 
 -   `inputScale` - scale for the input value; the center of the Gaussian
-    is determined as
-    *p**o**s**i**t**i**o**n* = *i**n**p**u**t**S**c**a**l**e* ⋅ *i**n**p**u**t* + *i**n**p**u**t**O**f**f**s**e**t*
+    is determined as `position = inputScale * input + inputOffset`
 
 -   `inputOffset` - constant offset for the input value, see above
 

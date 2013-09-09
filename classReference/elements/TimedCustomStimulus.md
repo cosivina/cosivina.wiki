@@ -15,11 +15,9 @@ stored.)
 -   `pattern` - the full stimulus pattern (matching the `size`
     parameter)
 
--   `onTimes` - Nx2 matrix of the form
+-   `onTimes` - *N* × 2 matrix of the form
     `[tStart1, tEnd1; ...; tStartN, tEndN]`; the stimulus is active at
-    simulation time *t* if
-    *t**S**t**a**r**t*<sub>*k*</sub> \<  = *t* \<  = *t**E**n**d*<sub>*k*</sub>
-    for any *k*
+    simulation time *t* if tStart_*k* <= *t* <= tEnd_*k* for any *k*
 
 #### Components
 

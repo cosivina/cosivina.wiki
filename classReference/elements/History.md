@@ -3,13 +3,13 @@
 #### Description
 
 Element that stores its input at specified times. A vector of simulation
-times [*t*<sub>1</sub>, . . . , *t*<sub>*K*</sub>] must be specified.
-The input to the element at those times is then stored in a *K* × *N*
-matrix if the input is a vector of size *N*, or in a *N* × *M* × *K*
-matrix if the input is a matrix of size *N* × *M*. (Note: No input is
+times `[t_1, ..., t_K]` must be specified.
+The input to the element at those times is then stored in a *K*x*N*
+matrix if the input is a vector of size *N*, or in a *N*x*M*x*K*
+matrix if the input is a matrix of size *N*x*M*. (Note: No input is
 stored if no Euler step occurs exactly at a specified time
-*t*<sub>*i*</sub>, e.g. if *t*<sub>*i*</sub> = 31. 5 and the step size
-of the simulation is 1, with steps occurring at *t* = 31 and *t* = 32.)
+`t_i`, e.g. if `t_i = 31.5` and the step size
+of the simulation is 1, with steps occurring at `t = 31` and `t = 32`.)
 
 #### Parameters
 
