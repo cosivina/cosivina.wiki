@@ -25,4 +25,4 @@ weight matrix must have the size [*N*, *M*].
 #### Inputs
 
 The `WeightMatrix` element must have exactly one input, a row vector
-whose length matches the number of rows in the weight matix.
+whose length matches the number of rows in the weight matrix.

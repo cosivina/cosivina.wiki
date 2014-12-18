@@ -26,6 +26,9 @@ used in DNFs to a model. If no global interactions are needed,
 -   `amplitudeGlobal` - amplitude of the global kernel component (a
     negative value must be given to create global inhibition)
 
+-   `circular` - flag indicating whether the convolution is performed in
+    a circular fashion; default value is true
+
 -   `normalized` - flag indicating whether each local kernel component
     is normalized before scaling it with the amplitude
 
@@ -41,6 +44,8 @@ used in DNFs to a model. If no global interactions are needed,
     inhibitory components)
 
 -   `amplitudeGlobal` - global interaction weight (scalar value)
+
+-   `fullSum` - sum of the input over the horizontal dimension
 
 #### Inputs
 

@@ -18,6 +18,7 @@ Interaction Kernels
 [MexicanHatKernel1D](elements/MexicanHatKernel1D)  
 [MexicanHatKernel2D](elements/MexicanHatKernel2D)  
 [LateralInteractions1D](elements/LateralInteractions1D)  
+[LateralInteractions2D](elements/LateralInteractions2D)  
 [LateralInteractionsDiscrete](elements/LateralDiscrete)  
 [WeightMatrix](elements/WeightMatrix)  
 
@@ -61,9 +62,10 @@ Static Stimuli
 [NormalNoise](elements/NormalNoise)  
 
 
-Time-Dependent Stimuli
-----------------------
+Time-Dependent Stimuli and Switches
+-----------------------------------
 
+[TimedSwitch](elements/TimedSwitch)  
 [TimedGaussStimulus1D](elements/TimedGaussStimulus1D)  
 [TimedGaussStimulus2D](elements/TimedGaussStimulus2D)  
 [TimedCustomStimulus](elements/TimedCustomStimulus)  

@@ -43,5 +43,5 @@ inputs if convolution only along the horizontal dimension is desired
 
 #### Inputs
 
-The `GaussKernel1D` must have exactly one input whose size matches the
-element’s `size` parameter.
+The `GaussKernel1D` element must have exactly one input whose size
+matches the element’s `size` parameter.

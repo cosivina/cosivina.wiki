@@ -120,7 +120,7 @@ in the form
 StandardGUI(simulatorHandle, figurePosition, pauseDuration, ...
 	  visGridPosition, visGridSize, visGridPadding, ...
 	  controlGridPosition, controlGridSize, ...
-	  elementGroups, elementsInGroups)
+	  elementGroups, elementsInGroups, figureTitle)
 ```
 
 All arguments except `figurePosition` are optional.
@@ -161,6 +161,9 @@ All arguments except `figurePosition` are optional.
 -   `elementsInGroups` - labels of elements associated with dropdown
     menu entries (cell array of strings or cell array of cell array of
     strings)
+
+-   `figureTitle` - character string that is displayed in the GUI
+    window’s title bar
 
 ### addVisualization
 
@@ -242,8 +245,7 @@ remains in the state that it last had in the GUI. If you call the `run`
 method again afterwards without explicitly requesting an initialization,
 you can continue the simulation from this point.
 
-init
-----
+### init
 
 The method call `gui.init()` initializes the GUI and opens the GUI’s
 main figure window. It should be used if the GUI is to be used in an
@@ -251,15 +253,24 @@ offline mode, with visualizations updated by explicit function calls
 (see below). If you use the `run` function, the GUI is initialized
 automatically.
 
-updateVisualizations
---------------------
+### step
+
+The method call `gui.step()` performs a single step in the connected
+simulator object, unless the simulation is paused. It then updates all
+visualizations, checks the controls for changes and applies those to the
+simulator object, and updates the controls themselves where necessary.
+The method also checks for changes in the flags that can be set by the
+global control buttons (like pause, save, and quit), and performs the
+corresponding operations (like starting a file selection dialog or
+closing the GUI).
+
+### updateVisualizations
 
 The method call `gui.updateVisualizations()` updates all visualizations
 in the GUI to reflect the current state of the connected simulator
 object.
 
-checkAndUpdateControls
-----------------------
+### checkAndUpdateControls
 
 The method call `checkAndUpdateControls` checks all controls for changes
 and applies these to simulator object. It also updates the state of

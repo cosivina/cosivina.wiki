@@ -157,9 +157,9 @@ hMP = MultiPlot([], [], [], 'horizontal', ...
   {'YLim', [-10, 10], 'Box', 'on'}, {}, ...
   'field u', 'field position', 'activation/ouput/input');
 hMP.addPlot('field u', 'activation', 1, {'b', 'LineWidth', 2});
-hMP.addPlot('field u', 'activation', 1, {'r'});
-hMP.addPlot('stim A', 'activation', 1, {'g'});
-hMP.addPlot('stim B', 'activation', 1, {'g'});
+hMP.addPlot('field u', 'output', 1, {'r'});
+hMP.addPlot('stim A', 'output', 1, {'g'});
+hMP.addPlot('stim B', 'output', 1, {'g'});
 gui.addVisualization(hMP, [1, 1]);
 ```
 
@@ -340,6 +340,4 @@ An example for its use can be seen in the file `launcherField1l_preset`.
 
 You can now run the simulation in this GUI by calling `gui.run()`. See
 Section [Using the Graphical User Interface](guiTutorial) on GUI usage and additional options in
-starting the GUI. Alternatively, it is also possible to use a GUI just
-for visualization without transferring control of the simulation to it.
-This is described in the following section.
+starting the GUI. Alternatively, it is also possible to use a GUI with additional custom code, or to use it only for visualization. This is described in the following section.

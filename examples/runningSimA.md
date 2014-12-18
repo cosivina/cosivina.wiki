@@ -1,4 +1,4 @@
-Running a Simulation in the Offline Mode
+Running a Simulation in Offline Mode
 ========================================
 
 We will continue here to work with the architecture set up in the
@@ -34,7 +34,7 @@ example we give here.
 
 If we have used the architecture before (or are confident that
 everything is correct), we can omit the previous steps and proceed
-directly to the actual simulation. Still, we have to initialize it
+directly to the actual simulation. Still, we have to initialize the simulator
 first:
 
 ```matlab

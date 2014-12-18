@@ -46,5 +46,5 @@ along the two dimensions for computational efficiency.
 
 #### Inputs
 
-The `GaussKernel2D` must have exactly one input whose size matches the
-element’s `size` parameter.
+The `GaussKernel2D` element must have exactly one input whose size
+matches the element’s `size` parameter.

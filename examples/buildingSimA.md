@@ -3,12 +3,12 @@ Building a Simple DNF Architecture
 
 In this section we illustrate how a basic DNF architecture can be built
 in a Matlab script. We will then show how to use that architecture in
-following sections. You find the complete code for this example in the
+the following sections. You can find the complete code for this example in the
 COSIVINA folder under `examples/exampleA.m`.
 
 (Note: It is in principle also possible to create a full architecture by
 directly editing a parameter file in JSON format, and then loading the
-settings from that file. If you intend to do the latter, we suggest that
+settings from that file. If you intend to use this approach, we suggest that
 you study the parameter file of an existing architecture. The JSON
 format is readable and the storage of the elements in the file largely
 self-explanatory, but strict adherence to this format is required to be
