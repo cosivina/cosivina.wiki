@@ -191,4 +191,4 @@ sim =
 Four elements now exist, but the object is still not initialized. We can
 now either create a GUI for this simulator (see Section
 (Creating a Graphical User Interface)[buildingGUIA]), or operate it in an offline mode without handing
-over control to a GUI (Section [Running a Simulation in the Offline Mode](runningSimA) and [Using the GUI for Visualization in Offline Mode](offlineGUI)).
+over control to a GUI (Section [Running a Simulation in Offline Mode](runningSimA) and [Using the GUI in Customized Simulations](offlineGUI)).

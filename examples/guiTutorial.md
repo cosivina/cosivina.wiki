@@ -115,7 +115,7 @@ guaranteed if you terminate the GUI by other means than the Quit button,
 though it will typically still be the case. This means you may access
 elements of that simulator, read out their components, manually change
 parameters, or create a copy of the simulation (see Section
-[Running a Simulation in the Offline Mode](runningSimA) and example below). To continue the simulation in the
+[Running a Simulation in Offline Mode](runningSimA) and example below). To continue the simulation in the
 GUI, execute `gui.run()` again (if you execute the launcher script
 again, a new simulator will be created and the previous state will be
 lost).
@@ -140,6 +140,7 @@ Here, the GUI is first run with the original `Simulator` object `sim`
 unto some point, and then is closed with the Quit button. A copy `sim2`
 of the current simulation is created. The GUI is then launched again
 with this copy, continuing at the same point in the simulation where it
+
 had just been interrupted. For example, you can try out one possible
 action in the simulation after you have build up a certain activation
 pattern in the fields. The GUI is closed again with the Quit button, and

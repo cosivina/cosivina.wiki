@@ -130,7 +130,7 @@ time-dependent stimulus, which is provided by the element
 `TimeGaussianStimulus1D`. This stimulus can be set up beforehand to be
 turned off at a certain time, and would not require any parameter
 changes during the simulation. An example for this is described in
-Section [Using the GUI for Visualization in Offline Mode](offlineGUI).
+Section [Using the GUI in Customized Simulations](offlineGUI).
 
 We can simplify the code for performing the simulation by utilizing the
 `run` method of the `Simulator` class. The operations described above
