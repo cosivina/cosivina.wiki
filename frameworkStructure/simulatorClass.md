@@ -86,6 +86,29 @@ specified.
     and `componentsForTarget` may be omitted if the default output
     component of the new element is to be used
 
+### addConnection
+
+This method creates one or more new connections between existing elements in the \texttt{Simulator} object. Typically, this method is not needed for building architectures, since connections can be created together with new elements using the method \texttt{addElement}; but the option to create new connections separately is provided for convenience. The method call takes the form
+
+```matlab
+sim.addConnection(inputLabels, inputComponents, targetLabel)
+```
+
+with the following arguments:
+
+-   `inputLabels` - the labels of those existing elements in the architecture that 
+    are the source of the newly added connections; may be either a single string, 
+    or a cell array of strings
+
+-   `inputComponents` - the components of the elements specified in `inputLabels` 
+    that are to be used as input to the element specified by `targetLabel`; 
+    may be either a single string, or a cell array of strings (with the same size 
+    as `inputLabels`); if an empty array is provided for one or more entries in the
+    cell array, the standard output component of the specified element is used as input
+
+-   `targetLabel` - the label of the existing element in the architecture that is the 
+    target of the new connections; must be a single string
+
 ### copy
 
 Creates a copy of the simulator object and all of its elements. Since

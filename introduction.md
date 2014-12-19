@@ -3,6 +3,28 @@
 Introduction
 ============
 
+About this Document
+-------------------
+
+The goal of this document is to enable the users of the COSIVINA toolbox
+to quickly build DNF architectures, design GUIs for them, and run their
+models in the way that is most appropriate for their requirements. This
+document does not provide a general introduction to Dynamic Neural Field
+Theory, its applications or the underlying mathematics (see
+http://www.robotics-school.org/ for introductory lectures and
+materials).
+
+The document is structured into four major parts: The first describes
+the key components of the framework. The second one provides a reference
+of the available classes, specifically the elements that can be used to
+construct an architecture and the controls and visualizations for the
+design of a custom GUI. The third part describes how to expand the
+framework by adding new classes. The fourth part provides tutorials and
+examples for using this framework, including the construction of
+architectures and GUIs and different ways to run simulations for testing
+and tuning neurodynamic models. You may jump directly to this last part
+to get a quick idea of how to use this framework.
+
 Overview of the Framework
 -------------------------
 
@@ -85,28 +107,6 @@ and write a script that sets up the desired time course and the
 necessary analysis of the results. And from here, you can switch between
 GUI and the offline mode to test the model, analyze its behavior,
 improve and expand it.
-
-About this Document
--------------------
-
-The goal of this document is to enable the users of the COSIVINA toolbox
-to quickly build DNF architectures, design GUIs for them, and run their
-models in the way that is most appropriate for their requirements. This
-document does not provide a general introduction to Dynamic Neural Field
-Theory, its applications or the underlying mathematics (see
-http://www.robotics-school.org/ for introductory lectures and
-materials).
-
-The document is structured into four major parts: The first describes
-the key components of the framework. The second one provides a reference
-of the available classes, specifically the elements that can be used to
-construct an architecture and the controls and visualizations for the
-design of a custom GUI. The third part describes how to expand the
-framework by adding new classes. The fourth part provides tutorials and
-examples for using this framework, including the construction of
-architectures and GUIs and different ways to run simulations for testing
-and tuning neurodynamic models. You may jump directly to this last part
-to get a quick idea of how to use this framework.
 
 Object-Oriented Programming and Terminology
 -------------------------------------------
@@ -193,7 +193,7 @@ In order to save and load architecture settings to/from configuration
 files, you additionally need the Open Source toolbox JSONlab. You can
 obtain it from http://sourceforge.net/projects/iso2mesh/files/jsonlab/
 The current version of COSIVINA has been tested with JSONlab versions
-0.9.0 and 0.9.1. The location of this toolbox also needs be added to the
+0.9.1 to 1.0. The location of this toolbox also needs be added to the
 Matlab path. The `setpath` function will do so if a folder `jsonlab`
 exists either as a subfolder in the COSIVINA base folder or on the same
 level as the COSIVINA base folder itself.
