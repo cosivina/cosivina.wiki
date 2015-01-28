@@ -115,6 +115,31 @@ The class `ParameterStatus` defines four possible status values:
     the element’s step function is called. To avoid this, the element’s
     step function is called manually after a parameter change.
 
+There is an additional set of status values that specify the size
+constraints for non-scalar parameters:
+
+-   `FixedSizeMatrix`: The parameter is a matrix of fixed size.
+
+-   `VariableRowsMatrix`: The parameter is a matrix whose number of rows
+    may be changed during simulation. This is used e.g. in the class
+    `TimedGaussStimulus1D`, where an *n* × 2 matrix specifies the times
+    at which a stimulus is active.
+
+-   `VariableColumnsMatrix`: The parameter is a matrix whose number of
+    columns may be changed during simulation.
+
+-   `VariableSizeMatrix`: The number of both rows and columns may be
+    changed during simulations.
+
+The parameter status is implemented as an integer value interpreted as a
+string of bits, each bit yielding one piece of information. To specify
+that a parameter is matrix of any type, combine one entry from the first
+set with an entry from the second set using the function `bitor`, e.g.:
+
+```matlab
+bitor(ParameterStatus.Changeable, ParameterStatus.VariableRowsMatrix}
+```
+
 The parameter status values are used to take the appropriate action in
 the method `setElementParameters` of the `Simulator` class. This method
 is also used by the GUI controls to effect a change in a parameter

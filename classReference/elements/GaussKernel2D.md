@@ -42,7 +42,6 @@ along the two dimensions for computational efficiency.
     (incorporating the `amplitude` parameter)
 
 -   `kernelY` - the vertical component of the interaction kernel
-    (incorporating the `amplitude` parameter)
 
 #### Inputs
 

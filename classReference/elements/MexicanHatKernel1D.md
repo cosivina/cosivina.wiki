@@ -7,8 +7,7 @@ kernels along one dimension (horizontally). The element can be used in
 particular to implement an interaction pattern of local excitation and
 surround inhibition (”mexican hat”). Typically this element is used for
 one-dimensional inputs, but it may also be used with two-dimensional
-inputs if convolution only along the horizontal dimension is desired
-(otherwise use two separate instances of GaussKernel2D).
+inputs if convolution only along the horizontal dimension is desired.
 
 #### Parameters
 

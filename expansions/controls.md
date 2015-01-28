@@ -97,7 +97,9 @@ The function `check` is called for each control in each GUI step. In
 this function, it should be determined whether the control has been used
 (e.g. button pressed / slider position altered). If this is the case,
 the appropriate change should be applied to the element parameters or
-other values that are connected to the control object. The function
+other values that are connected to the control object. In most cases,
+this can be done most efficiently by calling the method
+`setElementParameters` of the `Simulator` object. The `check` function
 should return a boolean value that specifies whether the control has
 been used. This signals to the GUI that element parameters may have been
 altered, and that it may be necessary to update the other controls (and

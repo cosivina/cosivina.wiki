@@ -3,12 +3,17 @@
 Building Architectures with Two-Dimensional Fields
 ==================================================
 
+[buildingSim2D]
+
 In this example we will describe another simple architecture, now
 including two-dimensional fields and coupling between fields of
 different dimensionality. We will describe in detail how lateral
 interactions are set up in two-dimensional fields and how projections
 between one-dimensional and two-dimensional fields can be implemented.
-The complete code can be found in the file `exampleE.m`.
+The complete code can be found in the file `exampleE.m`. Additional
+examples of combining fields of different dimensionality can be found in
+the files `launcherCoupling`, `launcherCoupling3D`, and
+`launcherTransformation`.
 
 Fields, Inputs, and Lateral Interactions
 ----------------------------------------
@@ -34,25 +39,58 @@ sim.addElement(GaussStimulus2D('stim u2', [100, 150], 5, 5, 8, 70, 100), ...
   [], [], 'field u');
 ```
 
-For the lateral interactions, we add a `LateralInteractions2D` element,
-which comprises an excitatory Gaussian kernel, an inhibitory Gaussian
-kernel, and a homogenous component for global inhibition:
+The lateral interactions in the two-dimensional field are realized as a
+convolution with an interaction kernel over the two-dimensional feature
+space, analogous to the one-dimensional case. Computing convolutions
+over two-dimensional fields (or fields of higher dimensionality) is
+computationally costly, and some care should be taken when designing
+architectures to avoid excessive computation time. There are two
+different implementations of the convolution available: The one used in
+most elements (such as `GaussKernel2D` and `LateralInteractions3D`) is
+to split up the kernel into one-dimensional components and perform the
+convolution separately along each dimension. The second implementation
+is realized in `KernelFFT`, which builds on the fact that a convolution
+can be described as an element-wise multiplication in Fourier space, and
+which uses the Fast Fourier Transformation (FFT) implemented in Matlab.
+The `KernelFFT` element can be used for all the types of convolutions
+provided in the other elements (Gaussian kernel and difference of
+Gaussians with or without global inhibition), and for any dimensionality
+of the kernel.
+
+Which of these implementations is faster depends on the details of the
+model. The computation cost of the FFT approach is independent of kernel
+size and type (Gaussian or difference of Gaussians), and depends only on
+the size of the field. It is inherently performed in a circular fashion;
+a non-circular convolution can be emulated, but can be very slow. The
+standard approach is faster for non-circular convolutions with small
+interaction kernels. Here, we will use the FFT approach. The lateral
+interactions for `field u` are then specified as follows:
+
+```matlab
+sim.addElement(KernelFFT('u -> u', [100, 150], ...
+  [5, 5], 20, [10, 10], 20, -0.05), ...
+  'field u', 'output', 'field u', 'output');
+```
+
+The parameters of the `KernelFFT` constructor specify that it is
+adjusted for an input of size `[100, 150]`, and give width and amplitude
+parameters for the Gaussian excitatory component, Gaussian inhibitory
+component, and global component of the interaction kernel. The width
+parameters are given as vectors, with one entry for each dimension of
+the input space. Note that to obtain global inhibition, the amplitude of
+the global component must be set to a negative value. The following
+arguments to the outer function `addElement` specify that the kernel
+receives input from `field u` and projects back to it, using the
+component `output` for both projections.
+
+Alternatively, we could use an element of class `LateralInteractions2D`
+to obtain the exact same pattern of lateral interactions:
 
 ```matlab
 sim.addElement(LateralInteractions2D('u -> u', [100, 150], ...
   5, 5, 20, 10, 10, 20, -0.05), ...
   'field u', 'output', 'field u', 'output');
 ```
-
-The parameters of the `LateralInteractions2D` constructor specify that
-it is adjusted for a input of size `[100, 150]`, and give width and
-amplitude parameters for the Gaussian excitatory component, Gaussian
-inhibitory component, and global component of the interaction kernel.
-Note that to obtain global inhibition, the amplitude of the global
-component must be set to a negative value. The following arguments to
-the outer function `addElement` specify that the kernel receives input
-from `field u` and projects back to it, using the component `output` for
-both projections.
 
 Note that the `LateralInteractions2D` element also provides the sums
 over the different dimensions of the input as additional components
@@ -66,37 +104,7 @@ provided for symmetry).
 If you do not need the full interaction pattern of local excitation,
 local surround inhibition, and global inhibition in your model, you may
 use either the `GaussKernel2D` or `MexicanHatKernel2D` elements to
-implement the lateral interactions. In these cases, you may need to
-compute the sum over each dimension in a separate element when
-projecting to one-dimensional fields. This can be done with the elements
-`SumDimension` or `SumAllDimensions`. For instance, to obtain the
-vertical sum of the two-dimensional field output, you may use the
-following code:
-
-```matlab
-sim.addElement(SumDimension('sum u (vert)', 1, [1, 150], 1.0), ...
-  'field u', 'output');
-```
-
-The arguments of this element’s constructor call specify that the sum
-should be computed over the first dimension of the input (the vertical
-dimension according to Matlab conventions), that the result will have
-the size `[1, 150]`, and that the sum should be scaled with one.
-
-As a final remark, it should be noted that computing convolutions (and
-to a lesser degree sums) over large two-dimensional arrays is a costly
-operation in terms of processing time. The elements for interaction
-kernels over two dimensions are designed to perform this operation
-efficiently. In particular, they make use of the fact that a
-two-dimensional convolution with a Gaussian kernel can be separated into
-two one-dimensional convolutions. Nonetheless, care should be taken when
-designing architectures not to include unnecessary convolutions on large
-two-dimensional arrays. In some cases, computation time may also be
-reduced by re-using convolutions for multiple different projections: If
-a field projects to two other fields, and the same kernel width is used
-in both projections, this can be realized by having a single convolution
-operation and then scaling the result to obtain the inputs to the two
-target fields.
+implement the lateral interactions.
 
 Projections between Fields of Different Dimensionality
 ------------------------------------------------------
@@ -125,23 +133,29 @@ sim.addElement(GaussStimulus1D('stim w1', [1, 150], 5, 3, 50, true), ...
 We now want to implement a projection from `field u` to `field w`. Since
 the vertical dimension of `field u` has no correspondence in `field w`,
 `field u` is summed over this dimension first, yielding a
-one-dimensional output. As mentioned above, this summing operation is
-already performed by the `LateralInteractions2D` element (and can
-alternatively be performed explicitly with a summation element). The
-actual projection is now mediated by another Gaussian interaction kernel
-(reflecting synaptic spread generally found in biological neural
-systems):
+one-dimensional output. To this end, we add an element of class
+`SumDimension` as follows:
+
+```matlab
+sim.addElement(SumDimension('sum u', 1, [1, 150]), 'field u', 'output');
+```
+
+We specify in the parameters that the element should compute the sum
+over the first (vertical) dimension of its input, and that the result is
+a vector of size `[1, 150]`. The actual projection to `field w` is now
+mediated by another Gaussian interaction kernel (reflecting synaptic
+spread generally found in biological neural systems):
 
 ```matlab
 sim.addElement(GaussKernel1D('u -> w', [1, 150], 5, 0.5), ...
-  'u -> u', 'verticalSum', 'field w', 'output');
+  'sum u', 'output', 'field w', 'output');
 ```
 
 The interaction kernel is one-dimensional, with the size parameter
 matched to `field w`. This is the case because the output of `field u`
 is already reduced to one dimension by the summing operation before the
 interaction kernel is applied. The kernel sigma is set to five, the
-amplitude of the projection to 0.25. Note that the amplitude for such
+amplitude of the projection to 0.5. Note that the amplitude for such
 projections from higher- to lower-dimensional fields should typically be
 chosen rather small, because the summing operation will yield local
 amplitudes much larger than the output of a one-dimensional field.
@@ -167,10 +181,13 @@ component of `w -> u`, and expands it along dimension 1 to a size of
 `[100, 150]`. To do that, it vertically fills a matrix of the specified
 size with copies of the input vector. For expansion along the second
 dimension, the `ExpandDimension2D` would also rotate the input
-appropriately.
+appropriately. Note that for more general expansions (with more than two
+dimensions), there is the generic element `ExpandDimension` with
+additional parameters.
 
 In the script for this example, we then run the simulator and plot the
 activations at two points in time. The simulator effectively performs a
 selection decision between two stimuli in `field u`, which is biased by
 subthreshold input to `field w` through the bidirectional coupling
 between the fields.
+

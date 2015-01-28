@@ -200,14 +200,24 @@ array of strings.
 Note on Size Parameters
 -----------------------
 
-At this time, the framework effectively supports one- and
-two-dimensional DNFs and connecting elements. Most elements have a
-parameter `size` that indicates the size of the field or other structure
-represented by the element. These sizes are described by a two-element
-vector, where the first element indicates the number of rows, the second
-the number of columns of a matrix (following Matlab conventions).
-One-dimensional data structures are generally stored as row vectors, and
-if a scalar is given as a size parameter, it is interpreted as the
+The framework supports DNFs and connecting elements of any
+dimensionality. The activation states and outputs are realized in Matlab
+as matrices with a corresponding number of dimensions. Most elements
+have a parameter `size` that indicates the size of the field or other
+structures represented by the element. These size parameters are vectors
+with at least two elements. Following Matlab conventions, the first
+entry is interpreted as the number of rows of a matrix, and parameters
+referring to this first dimension are typically marked with the letter
+`y`. The second entry reflects the number of columns, and corresponding
+parameters are marked with the letter `x`. Parameters referring to the
+third dimension (if present) are marked with the letter `z` (this leads
+to the counter-intuitive sequence `y`, `x`, `z`). Higher dimensions are
+not assigned a specific letter.
+
+One-dimensional data structures are by default stored as row vectors,
+and if a scalar is given as a size parameter, it is interpreted as the
 number of columns in a row vector (so a value `n` given as a size
-argument is interpreted as `[1, n]`).
+argument is interpreted as `[1, n]`). You can overwrite this default and
+employ column vectors by explicitly specifying a size as `[n, 1]`, but
+typically there should be no need for this.
 

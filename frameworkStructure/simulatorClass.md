@@ -199,8 +199,7 @@ The method call `sim.getComponent(s, c)` with string arguments `s` and
 `c` returns the component with name `c` of element with label `s` if
 such exists. Otherwise it returns an empty matrix and throws a warning.
 
-setElementParameters
---------------------
+### setElementParameters
 
 The method call
 `setElementParameters(elementLabels, parameterNames, newValues)` allows
@@ -233,23 +232,32 @@ will often require adjustment of other elements as well). Using the
 `setElementParameters` is generally the safer and easier way to perform
 parameter changes.
 
-Methods to Assist in Debugging
-------------------------------
+Methods to Assist in Debugging and Optimization
+-----------------------------------------------
 
-### tryInit
+### tryInit and tryStep
 
-The method `tryInit` performs the same operations as `init`, but
-provides additional information if the initialization of any element
-fails. In that case, the label of the element that caused an error and
-its properties are displayed. If no errors occur, the method performs a
-valid initialization of the simulator object.
+The methods `tryInit` and `tryStep` perform the same operations as
+`init` and `step`, but provide additional information if an error
+occurs. In that case, the label of the element that caused the error is
+displayed together with all its properties. The `tryStep` function also
+displays information about the element’s inputs, since a frequent cause
+of erros is mismatch between the sizes of connected elements. If no
+errors occur, the methods performs a valid initialization or step of the
+simulator object.
 
-### tryStep
+### stepWithTimer and runWithTimer
 
-The method `tryStep` performs the same operations as `step`, but
-provides additional information if an error occurs in the `step`
-function of any element. In that case, the element label, its
-properties, and information about its inputs are displayed to facilitate
-debugging (a frequent cause of erros is mismatch between the sizes of
-connected elements). For actually running the simulations, the `step`
-method should be preferred since it is slightly faster than `tryStep`.
+The method `stepWithTimer` performs a simulation step while measuring
+the runtime of each element, and returns a vector of times with one
+entry for each element (ordered in the same way as the `Simulator`
+object’s `elementLabels` property). The method `runWithTimer` can be
+used in the same way as `run`, but internally calls `stepWithTimer` and
+returns a vector of total runtimes for each element. An easy way to
+display the runtimes associated with each element is the following:
+
+```matlab
+runtimes = sim.runWithTimer(100);
+[sim.elementLabels', num2cell(runtimes)]
+```
+
