@@ -39,7 +39,7 @@ sim =
 				t: 0
 ```
 
-The object does not contain any elements is not initialized.
+The object does not contain any elements and is not initialized.
 
 We can now successively add elements to the `Simulator` object. We will
 begin with a one-dimensional neural field as first element:
