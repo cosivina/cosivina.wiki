@@ -6,4 +6,5 @@ Controls
 [ParameterDropdownSelector](controls/ParameterDropdownSelector)  
 [GlobalControlButton](controls/GlobalControlButton)  
 [PresetSelector](controls/PresetSelector)  
+[RobotArenaControlPanel](controls/RobotArenaControlPanel)  
 

@@ -25,6 +25,7 @@ Interaction Kernels
 [KernelFFT](elements/KernelFFT)  
 [LateralInteractionsDiscrete](elements/LateralDiscrete)  
 [WeightMatrix](elements/WeightMatrix)  
+[AdaptiveWeightMatrix](elements/AdaptiveWeightMatrix)  
 
 
 Dimensional Reduction and Expansion
@@ -97,7 +98,6 @@ Motor control
 -------------
 
 [AttractorDynamics](elements/AttractorDynamics)  
-[DynamicRobotController](elements/DynamicRobotController) 
-
-
+[DynamicRobotController](elements/DynamicRobotController)  
+[MobileRobotArena](elements/MobileRobotArena)  
 
