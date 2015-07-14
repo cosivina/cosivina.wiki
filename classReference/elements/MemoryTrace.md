@@ -36,3 +36,7 @@ If the input is below *θ* everywhere, the memory trace does not change.
 
 The `MemoryTrace` must have exactly one input whose size matches the
 element’s `size` parameter.
+
+**Note: If you use the output of a field as input for a memory trace, 
+you should use the default threshold value of 0.5 (this corresponds 
+to an activation value of 0 in the field).**
