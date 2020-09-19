@@ -163,7 +163,7 @@ their implementation.
 Preparing the Framework for Use
 -------------------------------
 
-To use the framework, download the compressed Matlab sources and unpack
+To use the framework, clone the repository or download the compressed Matlab sources and unpack
 them in a folder of your choice. Then add the subfolders `base`,
 `controls`, `elements`, `examples` (optional), `mathTools`, and
 `visualizations` to your Matlab path. You can do so manually via the
@@ -191,9 +191,9 @@ use of GUIs for interactive simulations.
 
 In order to save and load architecture settings to/from configuration
 files, you additionally need the Open Source toolbox JSONlab. You can
-obtain it from http://sourceforge.net/projects/iso2mesh/files/jsonlab/
+obtain it from https://github.com/fangq/jsonlab
 The current version of COSIVINA has been tested with JSONlab versions
-0.9.1 to 1.0. The location of this toolbox also needs be added to the
+0.9.1 to 1.0. The location of this toolbox also needs to be added to the
 Matlab path. The `setpath` function will do so if a folder `jsonlab`
 exists either as a subfolder in the COSIVINA base folder or on the same
 level as the COSIVINA base folder itself.
