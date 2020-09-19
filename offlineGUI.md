@@ -1,3 +1,6 @@
+[Home](Home)  
+[Tutorials and Examples](examples)  
+
 Using the GUI in Customized Simulations
 =======================================
 

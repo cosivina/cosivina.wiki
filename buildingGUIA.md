@@ -1,4 +1,5 @@
-[TOC]
+[Home](Home)  
+[Tutorials and Examples](examples)  
 
 Creating a Graphical User Interface
 ===================================

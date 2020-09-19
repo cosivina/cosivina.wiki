@@ -1,4 +1,5 @@
-[TOC]
+[Home](Home)  
+[Tutorials and Examples](examples)  
 
 Building Architectures with Two-Dimensional Fields
 ==================================================

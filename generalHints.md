@@ -1,4 +1,5 @@
-[TOC]
+[Home](Home)  
+[Tutorials and Examples](examples)  
 
 General Hints for Efficient DNF Architectures
 =============================================

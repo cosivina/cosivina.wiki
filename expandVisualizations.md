@@ -1,4 +1,5 @@
-[TOC]
+[Home](Home)  
+[Expanding the Framework](expansions)  
 
 Creating New Visualization Classes
 ==================================

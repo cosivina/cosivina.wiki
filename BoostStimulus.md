@@ -1,3 +1,7 @@
+[Home](Home)  
+[Class Reference](classReference)  
+[Elements](elements)  
+
 ### BoostStimulus
 
 #### Description

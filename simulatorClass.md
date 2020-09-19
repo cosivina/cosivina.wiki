@@ -1,4 +1,5 @@
-[TOC]
+[Home](Home)  
+[Structure of the Framework](frameworkStructure)  
 
 Simulator Class
 ===============

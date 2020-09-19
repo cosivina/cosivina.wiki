@@ -1,3 +1,7 @@
+[Home](Home)  
+[Class Reference](classReference)  
+[Visualizations](visualizations)  
+
 SurfacePlot
 -----------
 
