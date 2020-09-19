@@ -2,7 +2,7 @@
 Class Reference
 ===============
 
-[Elements](classReference/elements)  
-[Controls](classReference/controls)  
-[Visualizations](classReference/visualizations)  
+[Elements](elements)  
+[Controls](controls)  
+[Visualizations](visualizations)  
 

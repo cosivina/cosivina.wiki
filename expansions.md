@@ -10,7 +10,7 @@ easily be integrated into existing architectures and GUIs. The following
 sections describe how new classes should be designed and organized to be
 used with COSIVINA.
 
-[Creating New Element Classes](expansions/elements)  
-[Creating New Control Classes](expansions/controls)  
-[Creating New Visualization Classes](expansions/visualizations)  
+[Creating New Element Classes](expandElements)  
+[Creating New Control Classes](expandControls)  
+[Creating New Visualization Classes](expandVisualizations)  
 

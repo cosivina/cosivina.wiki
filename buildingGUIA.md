@@ -142,7 +142,7 @@ constructor call of the visualization element instead. The position
 arguments in the call of the `addVisualization` method should then be
 omitted.
 
-![Plots in visualizations grid](figures/visGridExample4x4.png "Plots in visualizations grid")
+![Plots in visualizations grid](visGridExample4x4.png "Plots in visualizations grid")
 Figure 1: Arrangement plots (for coupled one-dimensional and
 two-dimensional fields) in a 4 × 4 visualizations
 grid.

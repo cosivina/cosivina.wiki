@@ -46,7 +46,7 @@ and a size within the grid can be specified if they should span multiple
 grid cells. Alternatively, all positions can also specified manually as
 relative positions in the figure.
 
-![Grids Example](../figures/gridsExampleLauncherField1l.png)
+![Grids Example](gridsExampleLauncherField1l.png)
 Figure 1: Layout of the GUI in `launcherField1l.m` using
 visualizations and controls grids. The 2 x 1 visualizations grid
 (blue) and the 6 x 4 controls grid (red) are overlaid over the
