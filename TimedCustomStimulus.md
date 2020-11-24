@@ -14,14 +14,14 @@ stored.)
 
 #### Parameters
 
--   `size` - size of the output
-
--   `pattern` - the full stimulus pattern (matching the `size`
-    parameter)
+-   `stimulusPattern` - the full stimulus pattern
 
 -   `onTimes` - *N* × 2 matrix of the form
     `[tStart1, tEnd1; ...; tStartN, tEndN]`; the stimulus is active at
     simulation time *t* if tStart_*k* <= *t* <= tEnd_*k* for any *k*
+    
+-   `size` - size of the output (note: this parameter is not used in the
+    constructor, since it can be determined from the stimulus pattern)
 
 #### Components
 
