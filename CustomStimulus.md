@@ -13,10 +13,10 @@ stored.)
 
 #### Parameters
 
--   `size` - size of the output
+-   `pattern` - the full stimulus pattern
 
--   `pattern` - the full stimulus pattern (matching the `size`
-    parameter)
+-   `size` - size of the output (note: this parameter is not used in the
+    constructor, since it can be determined from the stimulus pattern)
 
 #### Components
 

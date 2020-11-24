@@ -16,8 +16,6 @@ files as the whole pattern needs to be stored.)
 
 #### Parameters
 
--   `size` - size of each stimulus pattern
-
 -   `stimulusPatterns` - matrix of custom stimulus patterns, either a
     [*K* × *N*] matrix of *K* one-dimensional stimuli with size *N*, or
     a [*M* × *N* × *K*] matrix of *K* two-dimensional stimuli with size
@@ -30,4 +28,6 @@ files as the whole pattern needs to be stored.)
     in startTimes must be monotonically increasing; if not specified,
     startTimes will be set to 1: *K*
 
-
+-   `stimulusSize` - size of each stimulus pattern (note: this parameter
+    is not used in the constructor, since it can be determined from the 
+    stimulus pattern)
