@@ -31,3 +31,7 @@ files as the whole pattern needs to be stored.)
 -   `stimulusSize` - size of each stimulus pattern (note: this parameter
     is not used in the constructor, since it can be determined from the 
     stimulus pattern)
+
+#### Components
+
+-   `output` - the custom stimulus pattern at the current simulation time
