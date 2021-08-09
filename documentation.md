@@ -3,7 +3,7 @@
 Sebastian Schneegans  
 Institut für Neuroinformatik  
 Ruhr-Universität Bochum  
-Version 1.3, January 2015  
+Version 1.4, August 2021  
 
 ## Contents
 [Introduction](introduction)  
