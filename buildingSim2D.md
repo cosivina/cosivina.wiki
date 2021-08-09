@@ -161,30 +161,26 @@ projections from higher- to lower-dimensional fields should typically be
 chosen rather small, because the summing operation will yield local
 amplitudes much larger than the output of a one-dimensional field.
 
-The reverse projection is likewise mediated by a Gaussian interaction
-kernel. In this case, we begin with the convolution, and then expand the
-result:
+The reverse projection is likewise mediated by a Gaussian interaction kernel, which is implemented as another `GaussKernel1D` element with size `[1, 150]`, receiving input from `field w`:
 
 ```matlab
 sim.addElement(GaussKernel1D('w -> u', [1, 150], 5, 5), ...
-  'field w', 'output');
-sim.addElement(ExpandDimension2D('expand w -> u', 1, [100, 150]), ...
-  'w -> u', 'output', 'field u', 'output');
+  'field w', 'output', 'field u', 'output');
 ```
 
-We again use a one-dimensional convolution kernel with size `[1, 150]`,
-which receives input from `field w`. This convolution does initially not
-project to any other elements, the projection to `field u` is only added
-in the next step. In this step, an `ExpandDimension2D` element is added
-to scale the result of the convolution up to the size of `field u`. The
-element, labeled `expand w -> u`, receives as input the `output`
-component of `w -> u`, and expands it along dimension 1 to a size of
-`[100, 150]`. To do that, it vertically fills a matrix of the specified
-size with copies of the input vector. For expansion along the second
-dimension, the `ExpandDimension2D` would also rotate the input
-appropriately. Note that for more general expansions (with more than two
-dimensions), there is the generic element `ExpandDimension` with
-additional parameters.
+In this case, we can project the result directly to `field u`, because the field already has the correct orientation (one-dimensional fields are by default treated as horizontal, and the feature space of this field corresponds to the horizontal dimension of `field u`). Earlier versions of Matlab required matrices to have the same size to be added, and this would be achieved by an additional `ExpandDimension2D` element in the architecture, but this expansion is now done automatically. 
+
+If we wanted to project from a one-dimensional (horizontal) field to the vertical feature dimension of the two-dimensional field, we would introduce an additional \texttt{Transpose} element after the convolution:
+
+```matlab
+sim.addElement(GaussKernel1D('v -> u', [1, 100], 5, 5), ...
+  'field v', 'output');
+sim.addElement(Transpose('transpose v -> u', [100, 1]), ...
+  'v -> u', 'output', 'field u', 'output');
+```
+
+Here, we do not define a target element when adding the `GaussKernel1D`, but instead specify in the `Transpose` element that it receives input from the kernel and then projects it to `field u` after transposing it (changing it from a row vector to a column vector). Note that here, the size of the one-dimensional field and the subsequent operations must match the vertical dimension of \texttt{field u}.
+For more general transformations of a component's shape that cannot be achieved with a simple transposition, there is the generic element `ExpandDimension` with additional parameters.
 
 In the script for this example, we then run the simulator and plot the
 activations at two points in time. The simulator effectively performs a

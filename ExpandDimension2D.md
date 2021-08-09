@@ -9,6 +9,12 @@
 Expands a one-dimensional input along a specified axis to form a
 two-dimensional array.
 
+Note: In more recent versions of Matlab, it is no longer necessary for
+matrices to have the same size in order to be added; they only need to have
+compatible sizes and are automatically expanded as necessary. As a
+consequence of this, `ExpandDimension2D` elements can often be omitted or
+replaced with a faster `Transpose` element.
+
 #### Parameters
 
 -   `expandDimension` - dimension along which the input is to be

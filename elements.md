@@ -26,6 +26,9 @@ Interaction Kernels
 [LateralInteractions2D](LateralInteractions2D)  
 [LateralInteractions3D](LateralInteractions3D)  
 [KernelFFT](KernelFFT)  
+[KernelInverseFFT](KernelInverseFFT)  
+[FastFourierTransform](FastFourierTransform)  
+[LateralInteractionsShifted1D](LateralInteractionsShifted1D)  
 [LateralInteractionsDiscrete](LateralDiscrete)  
 [WeightMatrix](WeightMatrix)  
 [AdaptiveWeightMatrix](AdaptiveWeightMatrix)  
@@ -36,6 +39,7 @@ Dimensional Reduction and Expansion
 
 [SumDimension](SumDimension)  
 [SumAllDimensions](SumAllDimensions)  
+[Transpose](Transpose)  
 [ExpandDimension](ExpandDimension)  
 [ExpandDimension2D](ExpandDimension2D)  
 [DiagonalSum](DiagonalSum)  

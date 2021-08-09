@@ -4,6 +4,13 @@
 General Hints for Efficient DNF Architectures
 =============================================
 
+Debugging and optimization
+--------------------------
+
+If a simulation does not run or aborts with an error, the debugging methods of the `Simulator class can be used to identify the problem (in addition to built-in debugging tools in Matlab, such as `dbstop`). The functions `tryInit and `tryStep` will report which element caused the error, and provide details about the inputs for that element. Typical causes of errors are size mismatches between elements or missing inputs for connective elements.
+
+To help with optimization, the `Simulator class also provides the methods `stepWithTimer` and `runWithTimer`, which provide measures of computation times for each individual element. Optimization can then be focused on the elements with the highest computation times.
+
 Connecting Fields of Different Dimensionality
 ---------------------------------------------
 
@@ -15,9 +22,11 @@ performed in the lower dimensional space whenever possible. This means:
     compute the sum over the 2D field’s output, and then apply the
     convolution (or other operation) to this sum.
 
--   When projecting from a 1D field to a 2D field, one should first
-    perform the convolution on the output of the 1D field, and then
-    expand the result of this convolution to two dimensions.
+-	When projecting from a 1D field to a 2D field, one should perform 
+	the convolution on the output of the 1D field, and then reshape or 
+	expand the result of this convolution as required.
+	
+Note that in more recent versions of Matlab, it is no longer necessary for matrices to have the same size in order to be added; they only need to have compatible sizes and are automatically expanded as necessary. Therefore, it is typically not necessary to expand inputs from lower- to higher-dimensional fields. In the case of 1D inputs to 2D fields, they can either be fed directly into the target field, or be reshaped using the `Transpose` element. For higher-dimensional cases, the `ExpandDimension` element can be used to reshape the input without explicitly expanding it.
 
 Scaling and Re-using Operations
 -------------------------------
@@ -38,6 +47,13 @@ once, and then scale the result twice for the different projections. The
 amplitude of the Gaussian kernel itself should then be set to 1.0, so
 that the amplitudes of the `ScaleInput` elements directly reflect the
 amplitude of the respective projection.
+
+Direct vs FFT convolution
+-------------------------
+
+The convolution operation is often the most computationally costly part of running neural field simulations. There are two different implementations, namely direct convolution and FFT method (transforming input and kernel into Fourier space, multiplying them, and transforming the result back). For the former, the computational cost depends on the width of the convolution kernel, and circular boundary conditions add to the cost. For the latter, the cost only depends on the size of the input, and circular boundary conditions are the default, while linear boundary conditions are costly to emulate. Generally, the FFT method tends to have an advantage for higher-dimensional fields.
+
+The auxiliary function `switchToFFT` is supplied to test whether switching from direct convolutions to the FFT method saves computation time. It replaces each `GaussKernel`, `MexicanHatKernel` and `LateralInteractions` element (of any dimensionality) with a matched `KernelFFT` or `KernelInverseFFT` element, preserving the behavior of the architecture, and measures whether this improves performance.
 
 Order of Elements
 -----------------
