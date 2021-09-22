@@ -170,7 +170,7 @@ sim.addElement(GaussKernel1D('w -> u', [1, 150], 5, 5), ...
 
 In this case, we can project the result directly to `field u`, because the field already has the correct orientation (one-dimensional fields are by default treated as horizontal, and the feature space of this field corresponds to the horizontal dimension of `field u`). Earlier versions of Matlab required matrices to have the same size to be added, and this would be achieved by an additional `ExpandDimension2D` element in the architecture, but this expansion is now done automatically. 
 
-If we wanted to project from a one-dimensional (horizontal) field to the vertical feature dimension of the two-dimensional field, we would introduce an additional \texttt{Transpose} element after the convolution:
+If we wanted to project from a one-dimensional (horizontal) field to the vertical feature dimension of the two-dimensional field, we would introduce an additional `Transpose` element after the convolution:
 
 ```matlab
 sim.addElement(GaussKernel1D('v -> u', [1, 100], 5, 5), ...
@@ -179,7 +179,7 @@ sim.addElement(Transpose('transpose v -> u', [100, 1]), ...
   'v -> u', 'output', 'field u', 'output');
 ```
 
-Here, we do not define a target element when adding the `GaussKernel1D`, but instead specify in the `Transpose` element that it receives input from the kernel and then projects it to `field u` after transposing it (changing it from a row vector to a column vector). Note that here, the size of the one-dimensional field and the subsequent operations must match the vertical dimension of \texttt{field u}.
+Here, we do not define a target element when adding the `GaussKernel1D`, but instead specify in the `Transpose` element that it receives input from the kernel and then projects it to `field u` after transposing it (changing it from a row vector to a column vector). Note that here, the size of the one-dimensional field and the subsequent operations must match the vertical dimension of `field u`.
 For more general transformations of a component's shape that cannot be achieved with a simple transposition, there is the generic element `ExpandDimension` with additional parameters.
 
 In the script for this example, we then run the simulator and plot the

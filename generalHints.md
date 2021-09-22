@@ -7,7 +7,7 @@ General Hints for Efficient DNF Architectures
 Debugging and optimization
 --------------------------
 
-If a simulation does not run or aborts with an error, the debugging methods of the `Simulator class can be used to identify the problem (in addition to built-in debugging tools in Matlab, such as `dbstop`). The functions `tryInit and `tryStep` will report which element caused the error, and provide details about the inputs for that element. Typical causes of errors are size mismatches between elements or missing inputs for connective elements.
+If a simulation does not run or aborts with an error, the debugging methods of the `Simulator` class can be used to identify the problem (in addition to built-in debugging tools in Matlab, such as `dbstop`). The functions `tryInit` and `tryStep` will report which element caused the error, and provide details about the inputs for that element. Typical causes of errors are size mismatches between elements or missing inputs for connective elements.
 
 To help with optimization, the `Simulator class also provides the methods `stepWithTimer` and `runWithTimer`, which provide measures of computation times for each individual element. Optimization can then be focused on the elements with the highest computation times.
 
@@ -52,6 +52,8 @@ Direct vs FFT convolution
 -------------------------
 
 The convolution operation is often the most computationally costly part of running neural field simulations. There are two different implementations, namely direct convolution and FFT method (transforming input and kernel into Fourier space, multiplying them, and transforming the result back). For the former, the computational cost depends on the width of the convolution kernel, and circular boundary conditions add to the cost. For the latter, the cost only depends on the size of the input, and circular boundary conditions are the default, while linear boundary conditions are costly to emulate. Generally, the FFT method tends to have an advantage for higher-dimensional fields.
+
+There are two ways to perform the convolution via the FFT method in cosivina: The element `KernelFFT` performs the whole operation in a single step (transformation to Fourier space, multiplication with transformed kernel, and reverse transformation). Alternatively, the operation can be separated into two steps by chaining a `FastFourierTransform` element (performing the transformation into Fourier space) and a `KernelInverseFFT` element (performs multiplication with kernel and reverse transformation). The latter may be more efficient if multiple convolutions have to be performed on the same output, since in that case a single `FastFourierTransform` element can provide input to multiple `KernelInverseFFT` elements, avoiding a repetition of the forward transformtion. Note that this latter method is only supported for circular convolutions.
 
 The auxiliary function `switchToFFT` is supplied to test whether switching from direct convolutions to the FFT method saves computation time. It replaces each `GaussKernel`, `MexicanHatKernel` and `LateralInteractions` element (of any dimensionality) with a matched `KernelFFT` or `KernelInverseFFT` element, preserving the behavior of the architecture, and measures whether this improves performance.
 
