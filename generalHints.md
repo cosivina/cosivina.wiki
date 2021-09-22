@@ -9,7 +9,7 @@ Debugging and optimization
 
 If a simulation does not run or aborts with an error, the debugging methods of the `Simulator` class can be used to identify the problem (in addition to built-in debugging tools in Matlab, such as `dbstop`). The functions `tryInit` and `tryStep` will report which element caused the error, and provide details about the inputs for that element. Typical causes of errors are size mismatches between elements or missing inputs for connective elements.
 
-To help with optimization, the `Simulator class also provides the methods `stepWithTimer` and `runWithTimer`, which provide measures of computation times for each individual element. Optimization can then be focused on the elements with the highest computation times.
+To help with optimization, the `Simulator` class also provides the methods `stepWithTimer` and `runWithTimer`, which provide measures of computation times for each individual element. Optimization can then be focused on the elements with the highest computation times.
 
 Connecting Fields of Different Dimensionality
 ---------------------------------------------
